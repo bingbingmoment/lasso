@@ -3,6 +3,38 @@
     <channel>
         <title>Lasso</title>
         <item>
+            <title>2.6.0</title>
+            <pubDate>Sun, 29 Nov 2026 13:39:40 +0800</pubDate>
+            <sparkle:version>20</sparkle:version>
+            <sparkle:shortVersionString>2.6.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[<style>
+  .rn { font-family: -apple-system, system-ui, "PingFang SC", sans-serif; font-size: 13px; line-height: 1.75; }
+  .rn p { margin: 0 0 4px; font-weight: 600; }
+  .rn ul { margin: 0; padding-left: 16px; }
+  .rn li { margin: 2px 0; }
+  @media (prefers-color-scheme: dark) { .rn { color: #e8e8e8; } }
+</style>
+<div class="rn">
+  <p>中英文界面与通用设置</p>
+  <ul>
+    <li>「设置 → 通用」支持跟随系统、中文简体和 English。语言切换即时生效。</li>
+    <li>新增开机自动启动，默认开启。可以在「通用」里随时关闭。</li>
+    <li>调整设置侧栏顺序，优化快捷键列表底部留白和帮助卡片文字对齐。</li>
+    <li>菜单中的长提示会自动折行，阅读时更紧凑。</li>
+  </ul>
+</div>
+]]></description>
+            <enclosure url="https://lassomark.com/Lassomark-2.6.0.zip" length="11012340" type="application/octet-stream" sparkle:edSignature="lr4t2CxFQODb5UvhdRbEt0LIMbyn1SZDYSP9fDjtyG7/FSMkQ/BwStug6dpBxVeuiYp2U0FkNL+RTig0jY9CBw=="/>
+            <sparkle:deltas>
+                <enclosure url="https://lassomark.com/Lassomark20-19.delta" sparkle:deltaFrom="19" length="631558" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="862416" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,en" sparkle:edSignature="D7v6rti+b1hIaqGiXy8XUFLyuEeD+irjKTwfrbKTG3YMCjsMhwAZCR4awiaeUMkxW0zkvVm31kYczvcnlrkWDg=="/>
+                <enclosure url="https://lassomark.com/Lassomark20-18.delta" sparkle:deltaFrom="18" length="738790" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="862416" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,en" sparkle:edSignature="o9RLPI4ZokEFnHUGxEF/Gt35pUTLG8VX5naKal8opbBlSCYUn7lcSitviKD91071ve5YVvFx/IMzkilABMvbDQ=="/>
+                <enclosure url="https://lassomark.com/Lassomark20-17.delta" sparkle:deltaFrom="17" length="755286" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="862416" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,en" sparkle:edSignature="dy9ayPFGhQq/pS1E0r1HsmfIrlmAu8iV7bB7b+kqSw3aabTI8f0e0FvJS5IzO1dxR205UtLbvUdEcARTxc9WAA=="/>
+                <enclosure url="https://lassomark.com/Lassomark20-16.delta" sparkle:deltaFrom="16" length="1033974" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="862416" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,en" sparkle:edSignature="jr37ZrrIHqe6pE6Glb+hiyU6A0qf5WXivOFuWQXlehGExfR2Ck0210UNVWmuVwc0ekq2p5H1g6ngOL4KRrl7Dw=="/>
+                <enclosure url="https://lassomark.com/Lassomark20-15.delta" sparkle:deltaFrom="15" length="1145986" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="862416" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,en" sparkle:edSignature="dqgr9zU56ztAdbT5p+1Zt9V7ni6zO8XrQWFtMxxG1OIEVxaqS/O7VZ+t9M1Om6YE4f1BD/HXYEZEqNJcrPi+Bw=="/>
+            </sparkle:deltas>
+        </item>
+        <item>
             <title>2.5.3</title>
             <pubDate>Mon, 23 Nov 2026 20:11:02 +0800</pubDate>
             <sparkle:version>19</sparkle:version>
@@ -51,37 +83,6 @@
                 <enclosure url="https://lassomark.com/Lassomark18-15.delta" sparkle:deltaFrom="15" length="875194" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="862416" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,en" sparkle:edSignature="Jn7sWsnGJsb/zJLwAY2wAKK3BbMwJ+Vi9x7fPydZIvYDPLvug/3OB+wvCEUA3akA5iaPo9uTAhLhx55bAZgsBA=="/>
                 <enclosure url="https://lassomark.com/Lassomark18-14.delta" sparkle:deltaFrom="14" length="878346" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="862416" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,en" sparkle:edSignature="V8W2SmyfVo4rRFsTma3iPR7VVZQOu9v08tPKvcWkHxGr0Q/GrZiPg5llKjzrUyYRLBC0RzGmMU1tuo0rXN8xBQ=="/>
                 <enclosure url="https://lassomark.com/Lassomark18-13.delta" sparkle:deltaFrom="13" length="884082" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="862416" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,en" sparkle:edSignature="P23/FExaGf+1FWUQFx/rym1RVaf63DAxV2zFc8vMeoX3aXt8+f9ncWbQ/6KSBVsshsdS4l36Ia1k1pcHc7XQDg=="/>
-            </sparkle:deltas>
-        </item>
-        <item>
-            <title>2.5.1</title>
-            <pubDate>Sun, 22 Nov 2026 11:14:25 +0800</pubDate>
-            <sparkle:version>17</sparkle:version>
-            <sparkle:shortVersionString>2.5.1</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
-            <description><![CDATA[<style>
-  .rn { font-family: -apple-system, system-ui, "PingFang SC", sans-serif; font-size: 13px; line-height: 1.75; }
-  .rn p { margin: 0 0 4px; font-weight: 600; }
-  .rn ul { margin: 0; padding-left: 16px; }
-  .rn li { margin: 2px 0; }
-  @media (prefers-color-scheme: dark) { .rn { color: #e8e8e8; } }
-</style>
-<div class="rn">
-  <p>MP4 和 GIF 录制</p>
-  <ul>
-    <li>全屏和选区录制可选择 MP4 或 16 帧/秒的 GIF。截图框选后也可以直接切换到录制，并随时切回截图。</li>
-    <li>MP4 可录制扬声器声音，macOS 15 或更新版本还可录入麦克风并实时查看输入音量。录制中可暂停和继续。</li>
-    <li>录制结束后可剪掉片头或片尾，再下载或复制到剪贴板。导出成功后会关闭剪辑窗口并显示提示。</li>
-  </ul>
-</div>
-]]></description>
-            <enclosure url="https://lassomark.com/Lassomark-2.5.1.zip" length="10806417" type="application/octet-stream" sparkle:edSignature="F5G1HVSvIO2Zlw2gVOoX2MMJ8vnCwrPObfN4EFyNWxzAlg1lUKzlub/jClZu1F50dvthXHRAjijdykOXdeiPBw=="/>
-            <sparkle:deltas>
-                <enclosure url="https://lassomark.com/Lassomark17-16.delta" sparkle:deltaFrom="16" length="709374" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="862416" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,en" sparkle:edSignature="xrWh/p2A31JvvHA/c88OezOvCvrwKDt18NU6XcjCn7WeUc9SO1W+5cdSvs2QLVi8QWPpSHyqW+0xf9k6lqK1Aw=="/>
-                <enclosure url="https://lassomark.com/Lassomark17-15.delta" sparkle:deltaFrom="15" length="855158" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="862416" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,en" sparkle:edSignature="AWMQECPxchRBedWEhVyIDCEt2GWmqO/eqRsvwRCzgqBzZGeSFDw8JK+GkAaeL5WCELNCzF0Naf7ks/eOgklTDw=="/>
-                <enclosure url="https://lassomark.com/Lassomark17-14.delta" sparkle:deltaFrom="14" length="857710" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="862416" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,en" sparkle:edSignature="SHtplYs5TvvH6hWCZHx1FiHLhH5/nSo1VF9aEzs53o6kVqxpnvdzeaBhbRLaqf1LC+P4vuyK3o8mYYEo2EiHCA=="/>
-                <enclosure url="https://lassomark.com/Lassomark17-13.delta" sparkle:deltaFrom="13" length="865530" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="862416" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,en" sparkle:edSignature="QmOYRJZyHsP0o4HQ8dkB0K//3RHC/P9z8/ufEHsPmj8j00TlDLodYwuvABhi861xhclm9uv1PFW+AlQ5XQOwCw=="/>
-                <enclosure url="https://lassomark.com/Lassomark17-12.delta" sparkle:deltaFrom="12" length="8655958" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="862416" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,en" sparkle:edSignature="vYw9aylVyQZukdBArGhM0ruvgsfSK9Jyvcv/erX3kI2kP3Z7tI3Pknn2sj1K37VNA2C6muxn8B4d/vmtm28sCg=="/>
             </sparkle:deltas>
         </item>
     </channel>
