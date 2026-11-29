@@ -538,6 +538,7 @@
   /* 「购买」是第 4 个链接：手机上导航展开（带 logo + 下载）时放不下，先收起（首页 Agent 段落下还有入口） */
   @media(max-width:520px){ .nav.revealed a.mini.buy{display:none} }
 </style>
+<link rel="stylesheet" href="site-language.css">
 </head>
 <body>
 
@@ -555,6 +556,10 @@
       <a class="mini" href="#shortcuts">快捷键</a>
       <a class="mini" href="changelog.html">更新日志</a>
       <a class="mini buy" href="buy.html">升级 Pro</a>
+      <button class="language-switch" type="button" lang="en" aria-label="Switch to English" hidden>
+        <img src="icon-language.svg" width="18" height="18" alt="">
+        <span class="language-hint" role="tooltip">Switch to English</span>
+      </button>
     </div>
     <div class="side right">
       <a class="dl" href="Lassomark.dmg" download aria-label="下载 Lassomark"><svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C61.5 141.2 8 184.8 8 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span class="full">下载 App</span><span class="short">下载</span></a>
@@ -566,7 +571,7 @@
 <section class="hero" id="top">
   <div class="wrap">
     <img class="logo" src="logo.png" alt="Lassomark">
-    <h1>画个圈，就标注<span class="ai"><span class="ren">人</span>和 AI 都能<span class="yong">用</span></span></h1>
+    <h1><span class="hero-title-zh" lang="zh-CN">画个圈，就标注<span class="ai"><span class="ren">人</span>和 AI 都能<span class="yong">用</span></span></span><span class="hero-title-en" lang="en">Circle to annotate<span class="ai">For you and your AI</span></span></h1>
     <p class="sub">在屏幕上随手一圈，即刻进行标注。Agent 模式精准标注组件，一键复制 Prompt</p>
     <div class="cta">
       <a class="btn" href="Lassomark.dmg" download><svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C61.5 141.2 8 184.8 8 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg> 下载 Lassomark</a>
@@ -838,7 +843,9 @@
   </div>
 </footer>
 
+<script src="site-language.js"></script>
 <script>
+  const {text: localized, setText: localizeText}=SiteLanguage;
   const navEl=document.querySelector('.nav');
   const darkEl=document.querySelector('.dark');
   const onScroll=()=>{
@@ -859,12 +866,13 @@
     const stage=$('Stage'), layer=$('Layer'), cv=$('Lasso'), cx=cv.getContext('2d');
     const [W,H]=o.size, P=o.scale||1, LIFE=o.life, FPS=30;   // P = 标注层相对舞台的缩放
     layer.insertAdjacentHTML('beforeend',
-      `<div class="an-card" id="${o.id}Card"><span id="${o.id}Tx"></span><i class="ca" id="${o.id}Ca"></i><span class="pl" id="${o.id}Pl">写点说明…</span>`+
+      `<div class="an-card" id="${o.id}Card"><span id="${o.id}Tx"></span><i class="ca" id="${o.id}Ca"></i><span class="pl" id="${o.id}Pl"></span>`+
       `<svg class="x" viewBox="0 0 8 8"><path d="M1 1l6 6M7 1L1 7" stroke="rgba(192,145,60,.45)" stroke-width="1.2" stroke-linecap="round"/></svg></div>`+
       `<div class="an-ime" id="${o.id}Ime"><div class="c" id="${o.id}Cands"></div>`+
       `<i class="more"><svg width="10" height="6" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" fill="none" stroke="rgba(60,60,67,.5)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></i></div>`+
       `<div class="an-cursor" id="${o.id}Cursor"><svg width="${o.cur[0]}" height="${o.cur[1]}" viewBox="0 0 17 25"><path d="M2 2v18.5l4.6-4.4 3 6.9 3.1-1.3-3-6.8h6.4z" fill="#000" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></div>`);
     const cur=$('Cursor'), tx=$('Tx'), ca=$('Ca'), pl=$('Pl'), ime=$('Ime'), cands=$('Cands'), hot=2*o.cur[0]/17;   // 光标热点在箭头尖
+    localizeText(pl,'写点说明…');
     cv.style.width=W+'px'; cv.style.height=H+'px';
     let k=1, last={};
     const fit=()=>{
@@ -908,7 +916,7 @@
       if(!p) cur.classList.add('gone');
       else { cur.classList.remove('gone'); cur.style.transform=`translate(${p[0]-hot}px,${p[1]-hot}px)`; }
       if(f<T1+LIFE||last.lasso) { drawLasso(f); last.lasso=f<T1+LIFE; }
-      let st=null; for(const s of o.type) if(f>=s[0]) st=s;
+      let st=null; for(const s of SiteLanguage.current==='en' ? o.typeEn : o.type) if(f>=s[0]) st=s;
       const key=st?st[0]:0;
       if(last.type!==key){
         tx.innerHTML=st?esc(st[1])+(st[2]?`<span class="mk">${esc(st[2])}</span>`:''):'';
@@ -927,7 +935,12 @@
     const play=()=>{ if(raf) return; t0=performance.now(); raf=requestAnimationFrame(tick); };
     const stop=()=>{ cancelAnimationFrame(raf); raf=0; };
     fit();
-    if(matchMedia('(prefers-reduced-motion: reduce)').matches){ render(o.still); return; }   // 不播动画：停在打完字的画面
+    const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.addEventListener('lassomark:languagechange',()=>{
+      fit();
+      render(reducedMotion ? o.still : raf ? ((performance.now()-t0)/1000*FPS)%o.end : 0);
+    });
+    if(reducedMotion){ render(o.still); return; }   // 不播动画：停在打完字的画面
     render(0);
     new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?play():stop()),{threshold:.25}).observe(root);
   }
@@ -938,6 +951,7 @@
       [8,345,165.5],[9,377,169],[10,401,165],[11,411,154],[12,415,128],[13,408,112],[14,391,101]];
     annoDemo({id:'f1', size:[632,400], cur:[11,16], life:9, up:15, hide:40, end:97, still:80, K,
       C:[[0,360,109],...K.slice(0,13),[15,342,101],[16,340,100]],       // 跟着笔尖走，松手后稍微往左上回一点停住
+      typeEn:[[40,'T'],[46,'Ty'],[52,'Typ'],[62,'Typo']],
       type:[[40,'','c'],[41,'','cu'],[43,'','cuo','错 ❌ 搓 挫 措 撮 矬 厝'],[48,'','cuo b','挫败 😣 搓背 搓板 错 搓 挫'],
         [51,'','cuo bi','搓鼻 搓遍 错 搓 挫 措 撮 矬'],[54,'','cuo bie','错别 错别字 错 搓 挫 措 撮'],
         [58,'','cuo bie z','错别字 错 错别 搓 挫 措 撮'],[60,'','cuo bie zi','错别字 错 错别 搓 挫 措 撮'],[62,'错别字','']]});
@@ -973,6 +987,7 @@
       Lchao='吵 潮 😎 超 炒 朝 抄 巢', Lk='超快 超酷 超宽 超 炒 潮 朝';
     annoDemo({id:'f2', size:[1656,903], scale:.32126, cur:[13,19], life:10, up:54, hide:73, end:141, still:130, K,
       C:[[0,1027,349],[29,1027,349],...K,pg([54,197.5,221.1])],         // 滚动时光标不动，滚完移到起笔处；松手后往左挪进圈里
+      typeEn:[[73,'F'],[81,'Fa'],[87,'Fas'],[99,'Fast!']],
       type:[[73,'','c'],[74,'','c',Lc],[75,'','ch',Lch],[79,'','cha',Lcha],[80,'','chao',Lchao],[86,'','chao k',Lchao],
         [87,'','chao k',Lk],[99,'超快','']],
       fit:measure, frame:scroll});
@@ -1049,20 +1064,23 @@
     }
     async function click(id){cur.classList.add('down');await wait(120,id);cur.classList.remove('down');}
     const cardTW=card.querySelector('.tw');
-    async function reveal(text,id){cardTW.classList.remove('show');cardT.textContent=text;void cardTW.offsetWidth;cardTW.classList.add('show');await wait(900,id);}
+    async function reveal(text,id){cardTW.classList.remove('show');localizeText(cardT,text);void cardTW.offsetWidth;cardTW.classList.add('show');await wait(900,id);}
+    document.addEventListener('lassomark:languagechange',()=>{
+      if(bubble.textContent) bubble.textContent=localized('收到，马上改👌');
+    });
 
     function reset(){
       ['adSel1','adSel2','adB1','adB2'].forEach(k=>on($(k),false));
       [hov,card,cta,chat,msg,reply].forEach(el=>on(el,false));
       cta.classList.remove('hot','press'); win.classList.remove('dim'); chat.classList.remove('out');
-      input.classList.remove('focus','filled'); inputTx.textContent='请输入'; bubble.innerHTML='';
+      input.classList.remove('focus','filled'); localizeText(inputTx,'请输入'); bubble.innerHTML='';
       hoverOn=false; clearHover(); hov.classList.remove('glide'); move(560,330); cur.classList.remove('gone');
     }
     // 标注一次：移过去 → hover → 点击选中 → 卡片 + 打字 → 回车确认 → 编号
     async function annotate(id,path,sel,cardXY,text,badge){
       hoverOn=true; await glide(id,path,1150); await wait(170,id);
       await click(id); hoverOn=false; clearHover(); on($(sel));
-      card.style.left=cardXY[0]+'px'; card.style.top=cardXY[1]+'px'; cardTW.classList.remove('show'); cardT.textContent=''; on(card);
+      card.style.left=cardXY[0]+'px'; card.style.top=cardXY[1]+'px'; cardTW.classList.remove('show'); localizeText(cardT,''); on(card);
       await wait(380,id); await reveal(text,id); await wait(650,id);
       on(card,false); on($(badge)); await wait(350,id);
     }
@@ -1078,12 +1096,12 @@
       // 切到 AI 对话：标注清空，对话窗弹出，输入框已激活 → 粘贴 → 发送
       ['adSel1','adSel2','adB1','adB2'].forEach(k=>on($(k),false)); on(cta,false); win.classList.add('dim');
       input.classList.add('focus'); on(chat); await wait(450,id);
-      input.classList.add('filled'); inputTx.textContent='UI 标注反馈 来源：lassomark.com ① Group .feed_filter_list_item …'; await wait(120,id);
+      input.classList.add('filled'); localizeText(inputTx,'UI 标注反馈 来源：lassomark.com ① Group .feed_filter_list_item …'); await wait(120,id);
       await glide(id,[[733,429]],480); await wait(40,id);
       send.classList.add('press'); await click(id); send.classList.remove('press');
-      input.classList.remove('filled'); inputTx.textContent='请输入'; on(msg); await wait(700,id);
+      input.classList.remove('filled'); localizeText(inputTx,'请输入'); on(msg); await wait(700,id);
       bubble.innerHTML='<span class="dots"><i></i><i></i><i></i></span>'; on(reply); await wait(1300,id);
-      bubble.textContent='收到，马上改👌'; await wait(3600,id);
+      bubble.textContent=localized('收到，马上改👌'); await wait(3600,id);
       // 收尾：对话窗、光标一起柔和淡出，背景窗口同时恢复
       chat.classList.add('out'); on(chat,false); cur.classList.add('gone'); win.classList.remove('dim'); await wait(900,id);
     }
@@ -1091,7 +1109,7 @@
     const stop=()=>{run++};
 
     if(matchMedia('(prefers-reduced-motion: reduce)').matches){    // 不播动画：直接停在最终画面
-      reset(); win.classList.add('dim'); input.classList.add('focus'); on(chat); on(msg); on(reply); bubble.textContent='收到，马上改👌';
+      reset(); win.classList.add('dim'); input.classList.add('focus'); on(chat); on(msg); on(reply); bubble.textContent=localized('收到，马上改👌');
       move(733,429); return;
     }
     new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?loop():stop()),{threshold:.35}).observe(root);
@@ -1177,11 +1195,11 @@
       const g=c.getContext('2d');
       g.fillStyle='#FBFBFC'; g.fillRect(WIN.x,WIN.y,WIN.w,WIN.h);
       g.textBaseline='middle'; g.fillStyle='#1a1a1a';
-      g.font=`600 26px ${ff}`; g.fillText('账号设置',WIN.x+32,WIN.y+61);
+      g.font=`600 26px ${ff}`; g.fillText(localized('账号设置'),WIN.x+32,WIN.y+61);
       const rows=[['手机号','138 0013 8000'],['邮箱','lisa.chen@example.com'],['API Key','sk-live-7f3a9c2e81b4d6'],['地址','上海市徐汇区漕溪北路 88 号']];
       rows.forEach(([l,v],i)=>{ const y=WIN.y+104+52*i+26;
-        g.font=`14px ${ff}`; g.fillStyle='#8A8F98'; g.fillText(l,WIN.x+32,y);
-        g.font=`500 18px ${ff}`; g.fillStyle='#1a1a1a'; g.fillText(v,WIN.x+128,y); });
+        g.font=`14px ${ff}`; g.fillStyle='#8A8F98'; g.fillText(localized(l),WIN.x+32,y);
+        g.font=`500 18px ${ff}`; g.fillStyle='#1a1a1a'; g.fillText(localized(v),WIN.x+128,y); });
       const sm=document.createElement('canvas'); sm.width=632/BLOCK; sm.height=400/BLOCK;
       const h=sm.getContext('2d'); h.imageSmoothingQuality='high'; h.drawImage(c,0,0,sm.width,sm.height);
       return sm;
@@ -1251,7 +1269,12 @@
     // 字体加载完再生成打码底图，不然糊的是后备字体
     (document.fonts?.ready||Promise.resolve()).then(()=>{
       pix=buildPix();
-      if(matchMedia('(prefers-reduced-motion: reduce)').matches){ render(150); return; }   // 不播动画：停在两块都贴好的画面
+      const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.addEventListener('lassomark:languagechange',()=>{
+        pix=buildPix();
+        if(reducedMotion) render(150);
+      });
+      if(reducedMotion){ render(150); return; }   // 不播动画：停在两块都贴好的画面
       render(0);
       new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?play():stop()),{threshold:.25}).observe(root);
     });
@@ -1264,9 +1287,9 @@
     let t=0;
     const say=msg=>{toast.textContent=msg;toast.classList.add('show');clearTimeout(t);t=setTimeout(()=>toast.classList.remove('show'),3200)};
     btn.addEventListener('click',()=>{
-      const done=()=>say('邮箱已复制：'+addr+'　没有自动打开邮件应用的话，直接粘贴发送就好');
+      const done=()=>say(SiteLanguage.text('邮箱已复制：')+addr+SiteLanguage.text('　没有自动打开邮件应用的话，直接粘贴发送就好'));
       const fallback=()=>{const ta=document.createElement('textarea');ta.value=addr;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();
-        try{document.execCommand('copy');done()}catch(e){say('邮箱：'+addr)}ta.remove()};
+        try{document.execCommand('copy');done()}catch(e){say(SiteLanguage.text('邮箱：')+addr)}ta.remove()};
       navigator.clipboard?.writeText(addr).then(done,fallback) ?? fallback();
     });
   })();

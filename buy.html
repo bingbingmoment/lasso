@@ -243,6 +243,7 @@
   /* 「购买」是第 4 个链接：手机上导航展开（带 logo + 下载）时放不下，先收起（首页 Agent 段落下还有入口） */
   @media(max-width:520px){ .nav.revealed a.mini.buy{display:none} }
 </style>
+<link rel="stylesheet" href="site-language.css">
 </head>
 <body>
 
@@ -260,6 +261,10 @@
       <a class="mini" href="./#shortcuts">快捷键</a>
       <a class="mini" href="changelog.html">更新日志</a>
       <a class="mini buy on" href="buy.html" aria-current="page">升级 Pro</a>
+      <button class="language-switch" type="button" lang="en" aria-label="Switch to English" hidden>
+        <img src="icon-language.svg" width="18" height="18" alt="">
+        <span class="language-hint" role="tooltip">Switch to English</span>
+      </button>
     </div>
     <div class="side right">
       <a class="dl" href="Lassomark.dmg" download aria-label="下载 Lassomark"><svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C61.5 141.2 8 184.8 8 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span class="full">下载 App</span><span class="short">下载</span></a>
@@ -321,7 +326,7 @@
         <input type="text" id="findNo" placeholder="订单号（收据邮件里的订单编号）" required>
         <button type="submit" class="btn">找回</button>
       </form>
-      <p class="find-msg" id="findMsg"></p>
+      <p class="find-msg" aria-live="polite"><span id="findMsg"></span><b id="findCode" style="font-family:ui-monospace,Menlo,monospace;color:#1A1A1A"></b></p>
     </details>
   </section>
 
@@ -367,6 +372,7 @@
   </div>
 </footer>
 
+<script src="site-language.js"></script>
 <script>
   // ===== 购买：付款 → api.lassomark.com 生成激活码 → 这里轮询显示 =====
   // 每位访客生成一个 128 位随机 ref 带进订单（LS：checkout[custom][ref]；Creem：服务端建会话时放进 request_id；Dodo：放进 metadata）；
@@ -378,6 +384,7 @@
     const API=qs.get('api')||'https://api.lassomark.com';     // ?api= 仅本地联调用
     const KEY='lassomark_order_ref';
     const $=id=>document.getElementById(id);
+    const {setText}=SiteLanguage;
     const newRef=()=>[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');
     let ref; try{ ref=localStorage.getItem(KEY) }catch(e){}
     if(!/^[0-9a-f]{32}$/.test(ref||'')){ ref=newRef(); try{ localStorage.setItem(KEY,ref) }catch(e){} }
@@ -386,20 +393,21 @@
     if(PAY==='ls'){ $('buyBtn').href=url; $('buyBtn').addEventListener('click',()=>startPolling()) }
     else { const b=$('buyBtn'); b.removeAttribute('target'); b.addEventListener('click',async e=>{
       // Creem / Dodo 的付款地址要现建会话才有，拿到后在本页跳过去；付完跳回 buy.html?paid=1，凭本地存的 ref 接着查码
-      e.preventDefault(); if(b.dataset.busy) return; b.dataset.busy=1; const label=b.textContent; b.textContent='正在打开付款页…'; $('payErr').hidden=true;
+      e.preventDefault(); if(b.dataset.busy) return; b.dataset.busy=1; setText(b,'正在打开付款页…'); $('payErr').hidden=true;
       try{
         const r=await fetch(API+'/v1/'+PAY+'/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ref})});
         const o=await r.json(); if(!o.url) throw 0;
         location.href=o.url;
-      }catch(err){ delete b.dataset.busy; b.textContent=label; $('payErr').hidden=false }
+      }catch(err){ delete b.dataset.busy; setText(b,'立即升级 Pro'); $('payErr').hidden=false }
     });
     // 从付款页按「返回」回来时浏览器可能直接复用旧页面，按钮会卡在「正在打开」
-    addEventListener('pageshow',e=>{ if(e.persisted){ delete b.dataset.busy; b.textContent='立即升级 Pro'; check() } }) }
+    addEventListener('pageshow',e=>{ if(e.persisted){ delete b.dataset.busy; setText(b,'立即升级 Pro'); check() } }) }
 
     function show(o){
       if(o.status==='paid'){
         $('buyArea').hidden=true; $('refunded').hidden=true; $('done').hidden=false;
-        $('code').textContent=o.code; $('orderNo').textContent=o.order_number?('订单号 '+(/^\d+$/.test(o.order_number)?'#':'')+o.order_number):'';
+        $('code').textContent=o.code;
+        setText($('orderNo'),o.order_number?'订单号 ':'',o.order_number?(/^\d+$/.test(o.order_number)?'#':'')+o.order_number:'');
         stop(); return true;
       }
       if(o.status==='refunded'){ $('buyArea').hidden=true; $('done').hidden=true; $('refunded').hidden=false; stop(); return true; }
@@ -419,20 +427,20 @@
 
     $('copyBtn').addEventListener('click',()=>{
       const t=$('code').textContent, b=$('copyBtn');
-      navigator.clipboard?.writeText(t).then(()=>{ b.textContent='已复制'; setTimeout(()=>b.textContent='复制',1500) },()=>{});
+      navigator.clipboard?.writeText(t).then(()=>{ setText(b,'已复制'); setTimeout(()=>setText(b,'复制'),1500) },()=>{});
     });
 
     // 找回激活码：邮箱 + 订单号
     $('findForm').addEventListener('submit',async e=>{
-      e.preventDefault(); const m=$('findMsg'); m.textContent='查询中…';
+      e.preventDefault(); const m=$('findMsg'), code=$('findCode'); code.textContent=''; setText(m,'查询中…');
       try{
         const r=await fetch(API+'/v1/order/lookup',{method:'POST',headers:{'Content-Type':'application/json'},
           body:JSON.stringify({email:$('findEmail').value,order_number:$('findNo').value})});
         const o=await r.json();
-        if(o.status==='paid'){ m.innerHTML='你的激活码：<b style="font-family:ui-monospace,Menlo,monospace;color:#1A1A1A"></b>'; m.querySelector('b').textContent=o.code }
-        else if(o.status==='refunded'){ m.textContent='这笔订单已退款，对应的激活码已失效。' }
-        else m.textContent='没找到这笔订单，请确认邮箱和订单号与收据邮件一致。';
-      }catch(err){ m.textContent='网络出错了，请稍后再试。' }
+        if(o.status==='paid'){ setText(m,'你的激活码：'); code.textContent=o.code }
+        else if(o.status==='refunded'){ setText(m,'这笔订单已退款，对应的激活码已失效。') }
+        else setText(m,'没找到这笔订单，请确认邮箱和订单号与收据邮件一致。');
+      }catch(err){ setText(m,'网络出错了，请稍后再试。') }
     });
   })();
 
@@ -444,9 +452,9 @@
     let t=0;
     const say=msg=>{toast.textContent=msg;toast.classList.add('show');clearTimeout(t);t=setTimeout(()=>toast.classList.remove('show'),3200)};
     btn.addEventListener('click',()=>{
-      const done=()=>say('邮箱已复制：'+addr+'　没有自动打开邮件应用的话，直接粘贴发送就好');
+      const done=()=>say(SiteLanguage.text('邮箱已复制：')+addr+SiteLanguage.text('　没有自动打开邮件应用的话，直接粘贴发送就好'));
       const fallback=()=>{const ta=document.createElement('textarea');ta.value=addr;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();
-        try{document.execCommand('copy');done()}catch(e){say('邮箱：'+addr)}ta.remove()};
+        try{document.execCommand('copy');done()}catch(e){say(SiteLanguage.text('邮箱：')+addr)}ta.remove()};
       navigator.clipboard?.writeText(addr).then(done,fallback) ?? fallback();
     });
   })();

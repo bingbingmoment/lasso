@@ -179,6 +179,7 @@
   /* 「购买」是第 4 个链接：手机上导航展开（带 logo + 下载）时放不下，先收起（首页 Agent 段落下还有入口） */
   @media(max-width:520px){ .nav.revealed a.mini.buy{display:none} }
 </style>
+<link rel="stylesheet" href="site-language.css">
 </head>
 <body>
 
@@ -196,6 +197,10 @@
       <a class="mini" href="./#shortcuts">快捷键</a>
       <a class="mini on" href="changelog.html" aria-current="page">更新日志</a>
       <a class="mini buy" href="buy.html">升级 Pro</a>
+      <button class="language-switch" type="button" lang="en" aria-label="Switch to English" hidden>
+        <img src="icon-language.svg" width="18" height="18" alt="">
+        <span class="language-hint" role="tooltip">Switch to English</span>
+      </button>
     </div>
     <div class="side right">
       <a class="dl" href="Lassomark.dmg" download aria-label="下载 Lassomark"><svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C61.5 141.2 8 184.8 8 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span class="full">下载 App</span><span class="short">下载</span></a>
@@ -213,140 +218,140 @@
   <div class="cl rels">
 <!-- CHANGELOG:START（由 make-changelog.py 从 changelog/*.md 生成，别手改） -->
     <article class="rel" id="v2.6.0">
-      <div class="meta"><h2>2.6.0</h2><time>2026年11月29日</time></div>
-      <h3>中英文界面与通用设置</h3>
+      <div class="meta"><h2>2.6.0</h2><time datetime="2026-11-29" data-en="November 29, 2026">2026年11月29日</time></div>
+      <h3 data-en="Chinese and English interface and General settings">中英文界面与通用设置</h3>
       <ul>
-        <li>「设置 → 通用」支持跟随系统、中文简体和 English。语言切换即时生效。</li>
-        <li>新增开机自动启动，默认开启。可以在「通用」里随时关闭。</li>
-        <li>调整设置侧栏顺序，优化快捷键列表底部留白和帮助卡片文字对齐。</li>
-        <li>菜单中的长提示会自动折行，阅读时更紧凑。</li>
+        <li data-en="Choose Follow System, Simplified Chinese or English in Settings → General. The interface switches as soon as you choose a language.">「设置 → 通用」支持跟随系统、中文简体和 English。语言切换即时生效。</li>
+        <li data-en="Launch at Login is on by default. You can turn it off anytime in General.">新增开机自动启动，默认开启。可以在「通用」里随时关闭。</li>
+        <li data-en="Reordered the Settings sidebar and refined spacing in Shortcuts and text alignment in Help.">调整设置侧栏顺序，优化快捷键列表底部留白和帮助卡片文字对齐。</li>
+        <li data-en="Long menu tooltips now wrap for easier reading.">菜单中的长提示会自动折行，阅读时更紧凑。</li>
       </ul>
     </article>
     <article class="rel" id="v2.5.3">
-      <div class="meta"><h2>2.5.3</h2><time>2026年11月23日</time></div>
-      <h3>提升 GIF 录制质量，优化部分体验</h3>
+      <div class="meta"><h2>2.5.3</h2><time datetime="2026-11-23" data-en="November 23, 2026">2026年11月23日</time></div>
+      <h3 data-en="Improved GIF recording quality and usability">提升 GIF 录制质量，优化部分体验</h3>
     </article>
     <article class="rel" id="v2.5.2">
-      <div class="meta"><h2>2.5.2</h2><time>2026年11月22日</time></div>
-      <h3>修复一些功能错误</h3>
+      <div class="meta"><h2>2.5.2</h2><time datetime="2026-11-22" data-en="November 22, 2026">2026年11月22日</time></div>
+      <h3 data-en="Bug fixes">修复一些功能错误</h3>
     </article>
     <article class="rel" id="v2.5.1">
-      <div class="meta"><h2>2.5.1</h2><time>2026年11月22日</time></div>
-      <h3>MP4 和 GIF 录制</h3>
+      <div class="meta"><h2>2.5.1</h2><time datetime="2026-11-22" data-en="November 22, 2026">2026年11月22日</time></div>
+      <h3 data-en="MP4 and GIF recording">MP4 和 GIF 录制</h3>
       <ul>
-        <li>全屏和选区录制可选择 MP4 或 16 帧/秒的 GIF。截图框选后也可以直接切换到录制，并随时切回截图。</li>
-        <li>MP4 可录制扬声器声音，macOS 15 或更新版本还可录入麦克风并实时查看输入音量。录制中可暂停和继续。</li>
-        <li>录制结束后可剪掉片头或片尾，再下载或复制到剪贴板。导出成功后会关闭剪辑窗口并显示提示。</li>
+        <li data-en="Record the full screen or a selection as MP4 or 16 fps GIF. Switch between screenshot and recording modes after making a selection.">全屏和选区录制可选择 MP4 或 16 帧/秒的 GIF。截图框选后也可以直接切换到录制，并随时切回截图。</li>
+        <li data-en="MP4 supports system audio, and macOS 15 or later supports microphone input with live levels. Pause and resume as needed.">MP4 可录制扬声器声音，macOS 15 或更新版本还可录入麦克风并实时查看输入音量。录制中可暂停和继续。</li>
+        <li data-en="Trim the start or end of a recording, then download or copy it. The editor closes and shows a confirmation after export.">录制结束后可剪掉片头或片尾，再下载或复制到剪贴板。导出成功后会关闭剪辑窗口并显示提示。</li>
       </ul>
     </article>
     <article class="rel" id="v2.5.0">
-      <div class="meta"><h2>2.5.0</h2><time>2026年11月20日</time></div>
-      <h3>滚动截图与原位翻译</h3>
+      <div class="meta"><h2>2.5.0</h2><time datetime="2026-11-20" data-en="November 20, 2026">2026年11月20日</time></div>
+      <h3 data-en="Scrolling capture and in-place translation">滚动截图与原位翻译</h3>
       <ul>
-        <li>新增滚动截图（macOS 14 或更新版本）。框选后可向上或向下滚动，在旁边实时预览拼接结果，再保存或复制长图。</li>
-        <li>新增截图翻译（macOS 15 或更新版本）。将外文原位替换为简体中文，保留原有中文和文件路径。翻译使用系统语言包，可右键点击「翻译」手动下载。</li>
-        <li>全屏和选区录制期间可继续截图，框选和编辑过程会录进视频。选区录制时，区域外的淡蒙层会持续显示。</li>
+        <li data-en="Scrolling capture (macOS 14 or later) lets you scroll up or down within a selection, preview the stitched image, then save or copy it.">新增滚动截图（macOS 14 或更新版本）。框选后可向上或向下滚动，在旁边实时预览拼接结果，再保存或复制长图。</li>
+        <li data-en="Screenshot translation (macOS 15 or later) replaces foreign text with Simplified Chinese in place while preserving Chinese text and file paths. Right-click Translate to download a system language pack.">新增截图翻译（macOS 15 或更新版本）。将外文原位替换为简体中文，保留原有中文和文件路径。翻译使用系统语言包，可右键点击「翻译」手动下载。</li>
+        <li data-en="Take screenshots during full-screen or selection recordings. The selection and editing steps appear in the video, and the area outside a recording selection remains dimmed.">全屏和选区录制期间可继续截图，框选和编辑过程会录进视频。选区录制时，区域外的淡蒙层会持续显示。</li>
       </ul>
     </article>
     <article class="rel" id="v2.4.2">
-      <div class="meta"><h2>2.4.2</h2><time>2026年11月18日</time></div>
-      <h3>优化字数气泡与截图文字样式</h3>
+      <div class="meta"><h2>2.4.2</h2><time datetime="2026-11-18" data-en="November 18, 2026">2026年11月18日</time></div>
+      <h3 data-en="Refined word count and screenshot text">优化字数气泡与截图文字样式</h3>
       <ul>
-        <li>字数气泡固定在选中文字时的光标附近，不再跟随光标移动；光标不动时持续显示，移动后稳定显示 0.3 秒，再用 0.2 秒渐隐。</li>
-        <li>取消文字选择时立即隐藏字数气泡；同一选区渐隐后不会反复弹出，重新选择文字后再次显示。</li>
-        <li>截图文字改用常规字重，增大文字框内留白，让编辑和选中状态更舒适；保留橙色边框及再次编辑、拖动功能。</li>
+        <li data-en="The word count stays near where you selected text. It remains visible while the pointer is still, then waits 0.3 seconds and fades over 0.2 seconds when you move.">字数气泡固定在选中文字时的光标附近，不再跟随光标移动；光标不动时持续显示，移动后稳定显示 0.3 秒，再用 0.2 秒渐隐。</li>
+        <li data-en="Deselecting text hides the count immediately. After fading, the bubble returns only when you select text again.">取消文字选择时立即隐藏字数气泡；同一选区渐隐后不会反复弹出，重新选择文字后再次显示。</li>
+        <li data-en="Screenshot text now uses regular weight and more padding. It keeps the orange selection border and can still be edited or moved.">截图文字改用常规字重，增大文字框内留白，让编辑和选中状态更舒适；保留橙色边框及再次编辑、拖动功能。</li>
       </ul>
     </article>
     <article class="rel" id="v2.4.1">
-      <div class="meta"><h2>2.4.1</h2><time>2026年11月18日</time></div>
-      <h3>修复正式版截图入口缺失</h3>
+      <div class="meta"><h2>2.4.1</h2><time datetime="2026-11-18" data-en="November 18, 2026">2026年11月18日</time></div>
+      <h3 data-en="Restored screenshot access in the release build">修复正式版截图入口缺失</h3>
       <ul>
-        <li>修复 2.4.0 正式版中截图菜单未显示、截图快捷键未启用的问题。现在可通过菜单「截图」或 ⇧⌘A 进入冻结选区和标注，也支持在菜单打开时使用截图快捷键。</li>
-        <li>保留 2.4.0 的截图编辑、Pin、文字识别、新设置窗口及实验室功能。</li>
+        <li data-en="Restored the Screenshot menu item and ⇧⌘A in 2.4.0 release builds, including while the menu is open.">修复 2.4.0 正式版中截图菜单未显示、截图快捷键未启用的问题。现在可通过菜单「截图」或 ⇧⌘A 进入冻结选区和标注，也支持在菜单打开时使用截图快捷键。</li>
+        <li data-en="Includes the screenshot editor, image pinning, text recognition, Settings and Labs features from 2.4.0.">保留 2.4.0 的截图编辑、Pin、文字识别、新设置窗口及实验室功能。</li>
       </ul>
     </article>
     <article class="rel" id="v2.4.0">
-      <div class="meta"><h2>2.4.0</h2><time>2026年11月18日</time></div>
-      <h3>全新截图工具、图片置顶与实验室</h3>
+      <div class="meta"><h2>2.4.0</h2><time datetime="2026-11-18" data-en="November 18, 2026">2026年11月18日</time></div>
+      <h3 data-en="New screenshot tools, pinned images and Labs">全新截图工具、图片置顶与实验室</h3>
       <ul>
-        <li>新增截图模式：按 ⇧⌘A 先冻结画面，保留悬停提示等瞬时状态；支持快速选择窗口、拖动自定义选区，以及移动和调整选区大小。截图快捷键可在设置中自定义。</li>
-        <li>截图支持箭头、矩形、文字和马赛克标注；可连续绘制，直接选中、移动或删除已有标注，文字支持再次编辑。完成后可复制或保存图片。</li>
-        <li>新增像素放大镜，帮助精确选择边缘，并支持查看、复制颜色值；工具栏支持拖动、快捷键和延迟显示的操作提示。</li>
-        <li>新增 Pin 图片置顶：支持拖动、触控板捏合缩放、角点缩放，以及复制、保存、切换投影和恢复原始尺寸。</li>
-        <li>新增截图文字识别，结果可编辑后复制。关闭结果窗口或按 Esc 可返回截图继续操作，复制文字后结束本次截图。</li>
-        <li>重新设计菜单与设置窗口，集中管理快捷键、帮助、Pro、关于和实验室。</li>
-        <li>实验室新增选中文字统计：在支持读取选中文字的应用中显示字数气泡，支持拖选、双击、三击和键盘选择，并改善 Pages 兼容性。</li>
-        <li>优化截图清晰度、复制响应、光标状态和快捷键交互，支持菜单打开时启动截图，并修复录屏收尾中的并发问题。</li>
+        <li data-en="Press ⇧⌘A to freeze the screen, including hover details. Choose a window or drag a custom selection, then move or resize it. The shortcut is customizable in Settings.">新增截图模式：按 ⇧⌘A 先冻结画面，保留悬停提示等瞬时状态；支持快速选择窗口、拖动自定义选区，以及移动和调整选区大小。截图快捷键可在设置中自定义。</li>
+        <li data-en="Add arrows, rectangles, text and pixelation. Keep drawing, or select, move, edit or delete an annotation. Copy or save the result.">截图支持箭头、矩形、文字和马赛克标注；可连续绘制，直接选中、移动或删除已有标注，文字支持再次编辑。完成后可复制或保存图片。</li>
+        <li data-en="Use the magnifier for pixel-perfect selections and copy color values. The toolbar supports dragging, keyboard shortcuts and delayed tooltips.">新增像素放大镜，帮助精确选择边缘，并支持查看、复制颜色值；工具栏支持拖动、快捷键和延迟显示的操作提示。</li>
+        <li data-en="Pin screenshots on screen. Drag to move, pinch or drag a corner to resize, and copy, save, toggle the shadow or restore the original size.">新增 Pin 图片置顶：支持拖动、触控板捏合缩放、角点缩放，以及复制、保存、切换投影和恢复原始尺寸。</li>
+        <li data-en="Recognize text in screenshots and edit the results before copying. Close the text panel or press Esc to keep editing the screenshot.">新增截图文字识别，结果可编辑后复制。关闭结果窗口或按 Esc 可返回截图继续操作，复制文字后结束本次截图。</li>
+        <li data-en="Redesigned the menu and Settings window, bringing shortcuts, Help, Pro, About and Labs together.">重新设计菜单与设置窗口，集中管理快捷键、帮助、Pro、关于和实验室。</li>
+        <li data-en="Labs now shows a word count for selected text in supported apps, including drag, double-click, triple-click and keyboard selections. Improved compatibility with Pages.">实验室新增选中文字统计：在支持读取选中文字的应用中显示字数气泡，支持拖选、双击、三击和键盘选择，并改善 Pages 兼容性。</li>
+        <li data-en="Improved screenshot clarity, copy response, pointer state and shortcuts. Start a screenshot with the menu open, and finish screen recordings more reliably.">优化截图清晰度、复制响应、光标状态和快捷键交互，支持菜单打开时启动截图，并修复录屏收尾中的并发问题。</li>
       </ul>
     </article>
     <article class="rel" id="v2.3.1">
-      <div class="meta"><h2>2.3.1</h2><time>2026年10月27日</time></div>
-      <h3>关掉标注后，⇧⌘C 不再被占用</h3>
+      <div class="meta"><h2>2.3.1</h2><time datetime="2026-10-27" data-en="October 27, 2026">2026年10月27日</time></div>
+      <h3 data-en="Release ⇧⌘C when Annotation Mode is off">关掉标注后，⇧⌘C 不再被占用</h3>
       <ul>
-        <li>修复：标注模式关着时，Lassomark 仍然占着 Agent 模式的快捷键 ⇧⌘C，别的 app 用同一组快捷键会没反应。现在只有标注模式开着时才占用，关掉就交还给系统。</li>
+        <li data-en="The Agent Mode shortcut ⇧⌘C is now reserved only while Annotation Mode is enabled, so other apps can use it when annotation is off.">修复：标注模式关着时，Lassomark 仍然占着 Agent 模式的快捷键 ⇧⌘C，别的 app 用同一组快捷键会没反应。现在只有标注模式开着时才占用，关掉就交还给系统。</li>
       </ul>
     </article>
     <article class="rel" id="v2.3">
-      <div class="meta"><h2>2.3</h2><time>2026年10月26日</time></div>
-      <h3>马赛克、自定义快捷键，画圈标注可以调整了</h3>
+      <div class="meta"><h2>2.3</h2><time datetime="2026-10-26" data-en="October 26, 2026">2026年10月26日</time></div>
+      <h3 data-en="Pixelation, custom shortcuts and resizable annotations">马赛克、自定义快捷键，画圈标注可以调整了</h3>
       <ul>
-        <li>新增马赛克（Pro，⇧⌘M）：拖一个框，给隐私信息打上马赛克，拖的时候就能看到效果。马赛克可以和画圈标注、录屏叠加使用，截图和成片里只留打码后的画面；截完图或结束录屏，自动清除。</li>
-        <li>画圈标注可以调整了：按住圈的边缘拖动换位置，拖圈上的锚点改宽高。</li>
-        <li>只要箭头、不要圈：画圈时按住 ⌥，只留箭头和说明，不会挡住要指的东西（比如要展示的颜色）。</li>
-        <li>支持自定义快捷键：菜单「快捷键设置」里点按键框，按下新的组合键，保存后生效。</li>
-        <li>⇧⌘S / ⇧⌘D 截图不再需要先标注：没有标注、标注模式关着，也能直接截图到剪贴板。</li>
+        <li data-en="Pixelate sensitive information with ⇧⌘M (Pro). Preview it as you drag. The effect renders in screenshots and recordings, then clears when the capture finishes.">新增马赛克（Pro，⇧⌘M）：拖一个框，给隐私信息打上马赛克，拖的时候就能看到效果。马赛克可以和画圈标注、录屏叠加使用，截图和成片里只留打码后的画面；截完图或结束录屏，自动清除。</li>
+        <li data-en="Drag an annotation’s outline to move it, or drag a handle to resize it.">画圈标注可以调整了：按住圈的边缘拖动换位置，拖圈上的锚点改宽高。</li>
+        <li data-en="Hold ⌥ while drawing a circle to leave just the arrow and note, keeping the target visible.">只要箭头、不要圈：画圈时按住 ⌥，只留箭头和说明，不会挡住要指的东西（比如要展示的颜色）。</li>
+        <li data-en="Customize key combinations in Keyboard Shortcuts and click Save to apply them.">支持自定义快捷键：菜单「快捷键设置」里点按键框，按下新的组合键，保存后生效。</li>
+        <li data-en="⇧⌘S and ⇧⌘D can now copy screenshots even with no annotations or with Annotation Mode off.">⇧⌘S / ⇧⌘D 截图不再需要先标注：没有标注、标注模式关着，也能直接截图到剪贴板。</li>
       </ul>
     </article>
     <article class="rel" id="v2.2">
-      <div class="meta"><h2>2.2</h2><time>2026年10月16日</time></div>
-      <h3>菜单栏图标不再被挤掉</h3>
+      <div class="meta"><h2>2.2</h2><time datetime="2026-10-16" data-en="October 16, 2026">2026年10月16日</time></div>
+      <h3 data-en="Keep the menu bar icon in view">菜单栏图标不再被挤掉</h3>
       <ul>
-        <li>菜单栏图标默认排到输入法图标左边，菜单栏图标一多、或者碰上刘海，也不容易被挤掉；按住 ⌘ 拖到别处，会记住你放的位置。</li>
-        <li>万一菜单栏图标还是被挤掉了：在「应用程序」、启动台或聚焦搜索里再打开一次 Lassomark，就会在鼠标旁边弹出菜单。</li>
+        <li data-en="The icon now defaults to the left of the input source indicator so it’s less likely to be hidden on crowded or notched menu bars. Hold ⌘ and drag to save a different position.">菜单栏图标默认排到输入法图标左边，菜单栏图标一多、或者碰上刘海，也不容易被挤掉；按住 ⌘ 拖到别处，会记住你放的位置。</li>
+        <li data-en="If the icon is hidden, reopen Lassomark from Applications, Launchpad or Spotlight to show the menu next to the pointer.">万一菜单栏图标还是被挤掉了：在「应用程序」、启动台或聚焦搜索里再打开一次 Lassomark，就会在鼠标旁边弹出菜单。</li>
       </ul>
     </article>
     <article class="rel" id="v2.1">
-      <div class="meta"><h2>2.1</h2><time>2026年10月1日</time></div>
-      <h3>新增新手引导</h3>
+      <div class="meta"><h2>2.1</h2><time datetime="2026-10-01" data-en="October 1, 2026">2026年10月1日</time></div>
+      <h3 data-en="Guided quick start">新增新手引导</h3>
       <ul>
-        <li>新增新手引导，跟着做一遍就会用；菜单里的「使用指南」随时可以再打开。</li>
+        <li data-en="Added a quick start that walks you through the app. Reopen it anytime from the menu bar.">新增新手引导，跟着做一遍就会用；菜单里的「使用指南」随时可以再打开。</li>
       </ul>
     </article>
     <article class="rel" id="v2.0">
-      <div class="meta"><h2>2.0</h2><time>2026年9月27日</time></div>
-      <h3>Agent 模式：人和 AI 都能用</h3>
+      <div class="meta"><h2>2.0</h2><time datetime="2026-09-27" data-en="September 27, 2026">2026年9月27日</time></div>
+      <h3 data-en="Agent Mode for you and your AI">Agent 模式：人和 AI 都能用</h3>
       <ul>
-        <li>新增 Agent 模式（⇧⌘C）：跨应用识别屏幕上的界面组件，鼠标经过即高亮，点一下就选中。</li>
-        <li>给每个组件写下修改要求，自动编号 ①②③；写好的标注可以再次编辑、拖动或删除。</li>
-        <li>再按一次 ⇧⌘C（或点「复制 Prompt」），标注就变成结构化的 Prompt 进了剪贴板，直接粘贴给 AI；按 ⇧⌘V 粘贴还能附带截图。</li>
-        <li>菜单瘦身：去掉「圈选标注」和「识别灵敏度」，两个模式的按钮不再重复。</li>
-        <li>改用 Apple 开发者证书签名并通过公证，安装时不再提示「无法验证开发者」。因为签名变了，更新后请到「系统设置 › 隐私与安全性」的「屏幕录制」和「辅助功能」里，选中旧的 Lassomark 点「−」删掉，再点「+」重新添加（只拨开关不管用）。</li>
+        <li data-en="Agent Mode (⇧⌘C) identifies interface elements across apps. Hover to highlight an element and click to select it.">新增 Agent 模式（⇧⌘C）：跨应用识别屏幕上的界面组件，鼠标经过即高亮，点一下就选中。</li>
+        <li data-en="Write a numbered note for each element. You can edit, drag or delete existing notes.">给每个组件写下修改要求，自动编号 ①②③；写好的标注可以再次编辑、拖动或删除。</li>
+        <li data-en="Press ⇧⌘C again or click Copy Prompt to turn your annotations into a structured prompt for AI. Press ⇧⌘V to paste with a screenshot.">再按一次 ⇧⌘C（或点「复制 Prompt」），标注就变成结构化的 Prompt 进了剪贴板，直接粘贴给 AI；按 ⇧⌘V 粘贴还能附带截图。</li>
+        <li data-en="Simplified the menu by removing redundant annotation and sensitivity controls.">菜单瘦身：去掉「圈选标注」和「识别灵敏度」，两个模式的按钮不再重复。</li>
+        <li data-en="Lassomark is now signed with an Apple Developer ID and notarized. Because the signature changed, remove the old Lassomark entry from Screen Recording and Accessibility in System Settings → Privacy &amp; Security, then add it again.">改用 Apple 开发者证书签名并通过公证，安装时不再提示「无法验证开发者」。因为签名变了，更新后请到「系统设置 › 隐私与安全性」的「屏幕录制」和「辅助功能」里，选中旧的 Lassomark 点「−」删掉，再点「+」重新添加（只拨开关不管用）。</li>
       </ul>
     </article>
     <article class="rel" id="v1.2">
-      <div class="meta"><h2>1.2</h2><time>2026年8月1日</time></div>
-      <h3>修两个小毛病</h3>
+      <div class="meta"><h2>1.2</h2><time datetime="2026-08-01" data-en="August 1, 2026">2026年8月1日</time></div>
+      <h3 data-en="Two small fixes">修两个小毛病</h3>
       <ul>
-        <li>开启「2× 光标」时，系统光标和放大光标不会再叠成两个。</li>
-        <li>在副屏上做的标注，用整屏快照（⇧⌘S）存下来的终于是副屏画面，不再错截成主屏。</li>
+        <li data-en="The system pointer now hides correctly when the 2× pointer is enabled.">开启「2× 光标」时，系统光标和放大光标不会再叠成两个。</li>
+        <li data-en="Copy Full-Screen Screenshot (⇧⌘S) now captures the secondary display when you annotate there.">在副屏上做的标注，用整屏快照（⇧⌘S）存下来的终于是副屏画面，不再错截成主屏。</li>
       </ul>
     </article>
     <article class="rel" id="v1.1">
-      <div class="meta"><h2>1.1</h2><time>2026年7月19日</time></div>
-      <h3>改名 Lassomark</h3>
+      <div class="meta"><h2>1.1</h2><time datetime="2026-07-19" data-en="July 19, 2026">2026年7月19日</time></div>
+      <h3 data-en="Introducing the Lassomark name">改名 Lassomark</h3>
       <ul>
-        <li>Lasso 正式更名为 Lassomark，功能与上一版一致。</li>
-        <li>自动更新改为直连 lassomark.com，检查更新更稳定。1.0 及更早的版本需要手动下载一次新版。</li>
+        <li data-en="Lasso is now Lassomark, with the same features as before.">Lasso 正式更名为 Lassomark，功能与上一版一致。</li>
+        <li data-en="Updates now connect directly to lassomark.com for more reliable checks. Users of 1.0 or earlier need to download the new version once.">自动更新改为直连 lassomark.com，检查更新更稳定。1.0 及更早的版本需要手动下载一次新版。</li>
       </ul>
     </article>
     <article class="rel" id="v1.0">
-      <div class="meta"><h2>1.0</h2><time>2026年7月18日</time></div>
-      <h3>选区复制、选区录制</h3>
+      <div class="meta"><h2>1.0</h2><time datetime="2026-07-18" data-en="July 18, 2026">2026年7月18日</time></div>
+      <h3 data-en="Copy and record a selection">选区复制、选区录制</h3>
       <ul>
-        <li>新增选区复制：标注完框选一块区域，松手就复制到剪贴板。</li>
-        <li>新增选区录制：框选区域后立即开录，再按一次快捷键结束。</li>
-        <li>快捷键调整：标注模式开关改为 ⇧⌘E，整屏录制 ⇧⌘1，选区录制 ⇧⌘2。</li>
-        <li>文字卡片和整体界面细节打磨。</li>
+        <li data-en="Copy a selection to the clipboard by dragging over an annotated area and releasing.">新增选区复制：标注完框选一块区域，松手就复制到剪贴板。</li>
+        <li data-en="Start recording immediately after selecting an area. Press the shortcut again to stop.">新增选区录制：框选区域后立即开录，再按一次快捷键结束。</li>
+        <li data-en="New shortcuts: ⇧⌘E toggles Annotation Mode, ⇧⌘1 records the full screen, and ⇧⌘2 records a selection.">快捷键调整：标注模式开关改为 ⇧⌘E，整屏录制 ⇧⌘1，选区录制 ⇧⌘2。</li>
+        <li data-en="Refined annotation cards and interface details.">文字卡片和整体界面细节打磨。</li>
       </ul>
     </article>
 <!-- CHANGELOG:END -->
@@ -382,6 +387,7 @@
   </div>
 </footer>
 
+<script src="site-language.js"></script>
 <script>
   // 邮箱：照常唤起默认邮件应用；同时复制地址并提示（没配置邮件应用时 mailto 会静默失败）
   (()=>{
@@ -391,9 +397,9 @@
     let t=0;
     const say=msg=>{toast.textContent=msg;toast.classList.add('show');clearTimeout(t);t=setTimeout(()=>toast.classList.remove('show'),3200)};
     btn.addEventListener('click',()=>{
-      const done=()=>say('邮箱已复制：'+addr+'　没有自动打开邮件应用的话，直接粘贴发送就好');
+      const done=()=>say(SiteLanguage.text('邮箱已复制：')+addr+SiteLanguage.text('　没有自动打开邮件应用的话，直接粘贴发送就好'));
       const fallback=()=>{const ta=document.createElement('textarea');ta.value=addr;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();
-        try{document.execCommand('copy');done()}catch(e){say('邮箱：'+addr)}ta.remove()};
+        try{document.execCommand('copy');done()}catch(e){say(SiteLanguage.text('邮箱：')+addr)}ta.remove()};
       navigator.clipboard?.writeText(addr).then(done,fallback) ?? fallback();
     });
   })();
