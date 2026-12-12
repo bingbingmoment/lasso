@@ -3,6 +3,38 @@
     <channel>
         <title>Lassomark</title>
         <item>
+            <title>2.7.2</title>
+            <pubDate>Sat, 12 Dec 2026 21:54:09 +0800</pubDate>
+            <sparkle:version>23</sparkle:version>
+            <sparkle:shortVersionString>2.7.2</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[<style>
+  .rn { font-family: -apple-system, system-ui, "PingFang SC", sans-serif; font-size: 13px; line-height: 1.75; }
+  .rn p { margin: 0 0 4px; font-weight: 600; }
+  .rn ul { margin: 0; padding-left: 16px; }
+  .rn li { margin: 2px 0; }
+  @media (prefers-color-scheme: dark) { .rn { color: #e8e8e8; } }
+</style>
+<div class="rn">
+  <p>从访达直接包装图片，多图排版更灵活</p>
+  <ul>
+    <li>图片文件支持右键快速使用 Lassomark 创作。</li>
+    <li>多图模式新增「关系」设置，可以调节图片间距，设为负值时让图片交叠，也可以切换左侧或右侧图片在上。交叠时会显示细描边和更清晰的投影。</li>
+    <li>创意模式会根据背景默认选用黑色或白色文字，导入的图片也支持删除。</li>
+    <li>其他体验优化。</li>
+  </ul>
+</div>
+]]></description>
+            <enclosure url="https://lassomark.com/Lassomark-2.7.2.zip" length="34796833" type="application/octet-stream" sparkle:edSignature="PM4K0Qu+6cMvkELIoxhFZPRRCCjadjFb83fP7v7Rjj0XrmCMSZ8FQoCVuyy3s4TVApL/tTAF7EGF85J33Pd9Dg=="/>
+            <sparkle:deltas>
+                <enclosure url="https://lassomark.com/Lassomark23-22.delta" sparkle:deltaFrom="22" length="785850" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="862416" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,en" sparkle:edSignature="ABYFGkZWPTNb4okUq5qxDSo9iOSUxVwePFQhqZZWe6XduG9lJ+1ueeHpqcgyiTksc0pwqs0vFPmC6KeIB64uAw=="/>
+                <enclosure url="https://lassomark.com/Lassomark23-21.delta" sparkle:deltaFrom="21" length="845466" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="862416" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,en" sparkle:edSignature="wIg1K7UtFtFTXxXilsYQPqA2GLfkrhVRvuoOLVbfPg6RWA6xxMXuHOp0FJV4v44PghLrqqMVLvS/vnuRyBI8Bg=="/>
+                <enclosure url="https://lassomark.com/Lassomark23-20.delta" sparkle:deltaFrom="20" length="24193046" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="862416" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,en" sparkle:edSignature="PvUdi//Pu3JuKC6Mf/3ThueSCeN1QVBNyToM+JyOGUh6Zew4onQsKOnddFuWVMD4T5VmiNWBkooeCWyW5ji1Aw=="/>
+                <enclosure url="https://lassomark.com/Lassomark23-19.delta" sparkle:deltaFrom="19" length="24319782" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="862416" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,en" sparkle:edSignature="JXNZNzBVen/6Je25twleyrwC5Y/1SHf0pFDoh7N8RxeJpuisL9rdTA4W3jBUygV34H0cbi5fy2eiq527okh7Bg=="/>
+                <enclosure url="https://lassomark.com/Lassomark23-18.delta" sparkle:deltaFrom="18" length="24368390" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="862416" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,en" sparkle:edSignature="LbilxJ5cHsLLRzp6K32J3ugEwK7dvVYXav+NYMiw5fTA3bJRSHwMqmmHKL0BLWpZmMe/MCSbMm0HaV45sYADAA=="/>
+            </sparkle:deltas>
+        </item>
+        <item>
             <title>2.7.1</title>
             <pubDate>Fri, 11 Dec 2026 13:30:40 +0800</pubDate>
             <sparkle:version>22</sparkle:version>
@@ -61,31 +93,6 @@
 </div>
 ]]></description>
             <enclosure url="https://lassomark.com/Lassomark-2.7.0.zip" length="34374726" type="application/octet-stream" sparkle:edSignature="tq/UQGAO7Lx1+dsDRGBQmegcqhBJMS6P6Php63MrdhrM8X2rOUV37p5xey9Hrmsd9aPC9S4NFhQZOYgDcQx3BQ=="/>
-        </item>
-        <item>
-            <title>2.6.0</title>
-            <pubDate>Sun, 29 Nov 2026 13:39:41 +0800</pubDate>
-            <sparkle:version>20</sparkle:version>
-            <sparkle:shortVersionString>2.6.0</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
-            <description><![CDATA[<style>
-  .rn { font-family: -apple-system, system-ui, "PingFang SC", sans-serif; font-size: 13px; line-height: 1.75; }
-  .rn p { margin: 0 0 4px; font-weight: 600; }
-  .rn ul { margin: 0; padding-left: 16px; }
-  .rn li { margin: 2px 0; }
-  @media (prefers-color-scheme: dark) { .rn { color: #e8e8e8; } }
-</style>
-<div class="rn">
-  <p>中英文界面与通用设置</p>
-  <ul>
-    <li>「设置 → 通用」支持跟随系统、中文简体和 English。语言切换即时生效。</li>
-    <li>新增开机自动启动，默认开启。可以在「通用」里随时关闭。</li>
-    <li>调整设置侧栏顺序，优化快捷键列表底部留白和帮助卡片文字对齐。</li>
-    <li>菜单中的长提示会自动折行，阅读时更紧凑。</li>
-  </ul>
-</div>
-]]></description>
-            <enclosure url="https://lassomark.com/Lassomark-2.6.0.zip" length="11012340" type="application/octet-stream" sparkle:edSignature="lr4t2CxFQODb5UvhdRbEt0LIMbyn1SZDYSP9fDjtyG7/FSMkQ/BwStug6dpBxVeuiYp2U0FkNL+RTig0jY9CBw=="/>
         </item>
     </channel>
 </rss>
