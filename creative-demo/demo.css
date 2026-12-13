@@ -58,10 +58,21 @@
 .creative-card .card-detail{top:71%;font-size:2.65cqw}
 .creative-card:is(.pine,.rose,.foliage,.sand) .card-detail{top:84%}
 .creative-card .card-chip{top:82%;border:1px solid currentColor;border-radius:2.8cqw;padding:.8cqw 1.6cqw;font-size:2.05cqw}
-.creative-caption,.creative-caption-detail{position:absolute;margin:0;z-index:6;color:#fff;font-weight:500;white-space:nowrap;
-  line-height:1.15;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
-.creative-caption[data-editing="true"]{outline:1px solid #ff6025;outline-offset:.8cqw;border-radius:.75cqw}
-.creative-caption span{display:block;clip-path:inset(0 var(--untyped,0%) 0 0)}
-.creative-control-focus{position:absolute;pointer-events:none;z-index:7;border:1px solid #ff6025;border-radius:.45cqw;
+.creative-lettering{position:absolute;z-index:6;color:#fff;font-weight:500;white-space:nowrap;line-height:1.15;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+.creative-caption,.creative-caption-detail{position:absolute;left:0;margin:0}
+.creative-lettering[data-ready] .creative-lettering-copy{opacity:0}
+.creative-caption :is(.creative-lettering-copy,.creative-lettering-default){clip-path:inset(0 var(--untyped,0%) 0 0)}
+.creative-lettering-default,.creative-lettering-handwritten{position:absolute;left:0;top:0;background:#fff;
+  mask-image:var(--glyph-sheet),var(--font-reveal);mask-size:var(--glyph-size),100% 100%;
+  mask-position:var(--glyph-position),0 0;mask-repeat:no-repeat;mask-composite:intersect}
+.creative-lettering-default{--font-reveal:linear-gradient(to right,transparent calc(var(--sweep) - 2.3cqw),
+  #0002 calc(var(--sweep) - 1.15cqw),#0008 var(--sweep),#000d calc(var(--sweep) + 1.15cqw),#000 calc(var(--sweep) + 2.3cqw))}
+.creative-lettering-handwritten{--font-reveal:linear-gradient(to right,#000 calc(var(--sweep) - 2.3cqw),
+  #000d calc(var(--sweep) - 1.15cqw),#0007 var(--sweep),#0002 calc(var(--sweep) + 1.15cqw),transparent calc(var(--sweep) + 2.3cqw))}
+.creative-lettering[data-sweeping] .creative-lettering-handwritten{background:
+  linear-gradient(to right,#fff calc(var(--sweep) - 3cqw),#f0f8ff calc(var(--sweep) - 1.45cqw),#fff var(--sweep))}
+.creative-control-focus,.creative-text-focus{position:absolute;pointer-events:none;z-index:7;border:1px solid #ff6025;border-radius:.45cqw;
   box-shadow:0 0 0 .25cqw #ff602521}
+.creative-text-focus{border-color:#ff6025b5;box-shadow:0 0 .55cqw #ff60252b}
 @media(max-width:760px){.creative-preview{margin-top:36px;border-radius:16px}}

@@ -1,4 +1,5 @@
-import {nativeGeometry} from './native-geometry.js?v=creative-storyboard';
+import {nativeGeometry} from './native-geometry.js?v=tide-square';
+import {typefaceDemo} from './typeface-demo.js?v=tide-soft-type';
 
 const stage = document.querySelector('.creative-preview');
 const control = stage.querySelector('.creative-playback');
@@ -8,16 +9,21 @@ const editor = demo.querySelector('.creative-window');
 const shell = demo.querySelector('.creative-shell');
 const canvas = demo.querySelector('.creative-canvas');
 const cards = [...canvas.querySelectorAll('.creative-card')];
-const caption = canvas.querySelector('.creative-caption');
-const captionDetail = canvas.querySelector('.creative-caption-detail');
+const lettering = canvas.querySelector('.creative-lettering');
+const caption = lettering.querySelector('.creative-caption');
+const captionDetail = lettering.querySelector('.creative-caption-detail');
 const focus = editor.querySelector('.creative-control-focus');
+const textFocus = editor.querySelector('.creative-text-focus');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
-const {window: [windowWidth, windowHeight], layouts} = nativeGeometry;
+const {window: [windowWidth, windowHeight], canvas: [, , canvasWidth, canvasHeight], layouts} = nativeGeometry;
 
 // Each keyframe uses a captured native layout and its matching inspector state.
 const startingAt = [0, 1760, 2190, 2640, 3020, 3460, 3950, 4490, 5030, 5620, 6160, 6680, 7260, 8050];
-const duration = 9720;
-const restartAt = 9310;
+const sweepStart = 8340;
+const sweepEnd = 8760;
+const textButtonFrame = [1126, 1299, 52, 48];
+const duration = 10340;
+const restartAt = 9930;
 const transitionDuration = 270;
 const selection = {left: 21.5, top: 11, width: 57, height: 57 * 10 / 9};
 const toolbar = {width: 56, top: selection.top + selection.height + 2.6, aspectRatio: 530 / 40, creative: 367 / 530};
@@ -28,11 +34,14 @@ const chromeAssets = new Map();
 let chrome;
 let visible = false;
 let wantsPlayback;
-let elapsed = motion.matches ? 8800 : 0;
+let elapsed = motion.matches ? 9800 : 0;
 let frameID = null;
 let lastFrame = null;
 let displayedShot = -1;
 let settledShot = -1;
+let letteringWidth = 0;
+
+textFocus.style.cssText = frameStyle(textButtonFrame);
 
 function frameStyle([x, y, width, height]) {
   return `left:${x / windowWidth * 100}%;top:${y / windowHeight * 100}%;` +
@@ -60,13 +69,14 @@ function currentLocale() {
 
 function preloadChrome(locale) {
   if (!chromeAssets.has(locale)) {
-    const base = new URL(`chrome-${locale}.webp?v=creative-storyboard`, import.meta.url).href;
-    const states = new URL(`chrome-states-${locale}.webp?v=creative-storyboard`, import.meta.url).href;
-    const ready = Promise.all([base, states].map(source => {
+    const base = new URL(`chrome-${locale}.webp?v=tide-square`, import.meta.url).href;
+    const states = new URL(`chrome-states-${locale}.webp?v=tide-square`, import.meta.url).href;
+    const typeface = new URL(`typeface-${locale}.webp?v=tide-soft-type`, import.meta.url).href;
+    const ready = Promise.all([base, states, typeface].map(source => {
       const image = new Image();
       image.src = source;
       return image.decode();
-    })).then(() => ({locale, base, states})).catch(() => {
+    })).then(() => ({locale, base, states, typeface})).catch(() => {
       chromeAssets.delete(locale);
       return null;
     });
@@ -84,6 +94,7 @@ async function syncLanguage() {
   chrome = assets;
   shell.style.backgroundImage = `url("${chrome.base}")`;
   shell.dataset.locale = locale;
+  renderLetteringAssets(locale);
   renderChrome(displayedShot);
   renderFinishing(displayedShot);
   control.hidden = false;
@@ -93,6 +104,35 @@ async function syncLanguage() {
 function updateControl(running) {
   control.dataset.playing = String(running);
   control.setAttribute('aria-label', SiteLanguage.text(running ? '暂停创意模式演示' : '播放创意模式演示'));
+}
+
+function renderLetteringAssets(locale) {
+  const canvasAspect = canvasHeight / canvasWidth;
+  const {text: [[left, top, titleSize], [, detailTop, detailSize]]} = nativeGeometry.chrome[locale];
+  const {atlas: [sheetWidth, sheetHeight], title, detail} = typefaceDemo[locale];
+  lettering.style.left = `${left}%`;
+  lettering.style.top = `${top}%`;
+  letteringWidth = 0;
+  let letteringHeight = 0;
+  lettering.style.setProperty('--glyph-sheet', `url("${chrome.typeface}")`);
+  for (const [row, glyphs, offset, fontSize] of [
+    [caption, title, 0, titleSize],
+    [captionDetail, detail, (detailTop - top) * canvasAspect, detailSize]
+  ]) {
+    row.style.top = `${offset}cqw`;
+    row.style.fontSize = `${fontSize}cqw`;
+    for (const [name, {frame: [width, height], texture: [x, y, w, h]}] of Object.entries(glyphs)) {
+      const layer = row.querySelector(`.creative-lettering-${name}`);
+      layer.style.cssText = `width:${width}cqw;height:${height * canvasAspect}cqw;` +
+        `--glyph-size:${sheetWidth / w * 100}% ${sheetHeight / h * 100}%;` +
+        `--glyph-position:${x / (sheetWidth - w) * 100}% ${y / (sheetHeight - h) * 100}%;`;
+      letteringWidth = Math.max(letteringWidth, width);
+      letteringHeight = Math.max(letteringHeight, offset + height * canvasAspect);
+    }
+  }
+  lettering.style.width = `${letteringWidth}cqw`;
+  lettering.style.height = `${letteringHeight}cqw`;
+  lettering.dataset.ready = '';
 }
 
 function progressBetween(time, start, end) {
@@ -152,19 +192,23 @@ function renderFinishing(shot) {
 
   const editing = shot === 12;
   const finished = shot === 13;
-  caption.hidden = !editing && !finished;
+  lettering.hidden = !editing && !finished;
   captionDetail.hidden = !finished;
+
+  const sweep = finished ? progressBetween(elapsed, sweepStart, sweepEnd) : 0;
+  const pulse = finished
+    ? ease(progressBetween(elapsed, sweepStart - 90, sweepStart + 25)) *
+      (1 - ease(progressBetween(elapsed, sweepStart + 80, sweepEnd + 40)))
+    : 0;
+  textFocus.hidden = pulse === 0;
+  textFocus.style.opacity = pulse * .9;
   if (!editing && !finished) return;
 
-  for (const [element, [left, top, size]] of [[caption, locale.text[0]], [captionDetail, locale.text[1]]]) {
-    element.style.cssText = `left:${left}%;top:${top}%;font-size:${size}cqw;`;
-  }
-  caption.dataset.editing = String(editing);
-  if (editing) {
-    const textLength = caption.textContent.length;
-    const written = Math.floor(progressBetween(elapsed, 7490, 7960) * textLength) / textLength;
-    caption.style.setProperty('--untyped', `${(1 - written) * 100}%`);
-  }
+  const textLength = caption.querySelector('.creative-lettering-copy').textContent.length;
+  const written = editing ? Math.floor(progressBetween(elapsed, 7490, 7960) * textLength) / textLength : 1;
+  caption.style.setProperty('--untyped', `${(1 - written) * 100}%`);
+  lettering.style.setProperty('--sweep', `${(letteringWidth + 6) * ease(sweep) - 3}cqw`);
+  lettering.toggleAttribute('data-sweeping', sweep > 0 && sweep < 1);
   if (finished) captionDetail.style.opacity = ease(progressBetween(elapsed, 8050, 8310));
 }
 
@@ -182,7 +226,7 @@ function render() {
     renderChrome(shot);
     displayedShot = shot;
     renderFinishing(shot);
-  } else if (shot >= 10 && elapsed <= 8310) {
+  } else if (shot >= 10 && elapsed <= sweepEnd + 100) {
     renderFinishing(shot);
   }
   if (progress === 1 && settledShot === shot) return;

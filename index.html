@@ -34,7 +34,7 @@
   "operatingSystem": "macOS 13.0+",
   "url": "https://lassomark.com/",
   "downloadUrl": "https://lassomark.com/Lassomark.dmg",
-  "softwareVersion": "2.8.0",
+  "softwareVersion": "2.8.1",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
 }
 </script>
@@ -160,7 +160,7 @@
   /* ===== Agent 模式介绍 ===== */
   #agent,.creative-showcase{padding-top:60px;padding-bottom:88px}
   #agent{scroll-margin-top:48px}   /* 跳转过来时标题别被悬浮导航挡住 */
-  #agent .agent-label{margin-bottom:8px;color:#555e69;font-size:15px;font-weight:600}
+  #agent .agent-label{margin-bottom:8px;color:var(--ink);font-size:18px;font-weight:600}
   #agent h2,.creative-showcase h2,.feature-title{margin:0}
   #agent .buy-link,.creative-showcase .buy-link,.feat .buy-link{margin:16px 0 0;display:flex;justify-content:center}
   .feat .buy-link{justify-content:flex-start}         /* 马赛克那段：跟正文左对齐 */
@@ -292,7 +292,7 @@
   .ad-cursor.gone{opacity:0}
   .ad-cursor svg{display:block;transform-origin:2px 2px;transition:transform .1s}
   .ad-cursor.down svg{transform:scale(.82)}
-  @media(max-width:760px){ .hero .sub,#agent .sub2,.creative-showcase .sub2,#agent .buy-link a,.creative-showcase .buy-link a,.feat .buy-link a{font-size:16px} #agent,.creative-showcase{padding-top:32px;padding-bottom:64px} #agent .media{margin-top:36px} }
+  @media(max-width:760px){ .hero .sub,#agent .agent-label,#agent .sub2,.creative-showcase .sub2,#agent .buy-link a,.creative-showcase .buy-link a,.feat .buy-link a{font-size:16px} #agent,.creative-showcase{padding-top:32px;padding-bottom:64px} #agent .media{margin-top:36px} }
 
   /* ===== 区块通用 ===== */
   section{padding:88px 0}
@@ -551,8 +551,8 @@
   /* 「购买」是第 4 个链接：手机上导航展开（带 logo + 下载）时放不下，先收起（首页 Agent 段落下还有入口） */
   @media(max-width:520px){ .nav.revealed a.mini.buy{display:none} }
 </style>
-<link rel="stylesheet" href="site-language.css?v=creative-storyboard">
-<link rel="stylesheet" href="creative-demo/demo.css?v=creative-storyboard">
+<link rel="stylesheet" href="site-language.css?v=tide-storyboard">
+<link rel="stylesheet" href="creative-demo/demo.css?v=tide-soft-type">
 </head>
 <body>
 
@@ -651,10 +651,21 @@
             <p class="card-title" data-en="Warm sand">细沙暖光</p>
             <p class="card-detail" data-en="The warmth of the afternoon">午后落在沙上的光</p>
           </div>
-          <div class="creative-caption" hidden><span data-en="Between Tides">在潮汐之间</span></div>
-          <p class="creative-caption-detail" data-en="A walk along the coast in summer" hidden>沿海岸走一段，收集夏天的颜色</p>
+          <div class="creative-lettering" hidden>
+            <div class="creative-caption">
+              <span class="creative-lettering-copy" data-en="Between Tides">在潮汐之间</span>
+              <span class="creative-lettering-default"></span>
+              <span class="creative-lettering-handwritten"></span>
+            </div>
+            <p class="creative-caption-detail" hidden>
+              <span class="creative-lettering-copy" data-en="A walk along the coast in summer">沿海岸走一段，收集夏天的颜色</span>
+              <span class="creative-lettering-default"></span>
+              <span class="creative-lettering-handwritten"></span>
+            </p>
+          </div>
         </div>
         <span class="creative-control-focus" hidden></span>
+        <span class="creative-text-focus" hidden></span>
       </div>
     </div>
     <button class="creative-playback" type="button" data-playing="false" aria-controls="creative-animation" aria-label="播放创意模式演示" hidden>
@@ -886,7 +897,7 @@
     <div class="krow reveal"><kbd>⇧⌘2</kbd><div class="d">选区录制 开始/停止。按下开始拖动选区，松手即开录。</div></div>
     <div class="krow reveal"><kbd>⇧⌘S</kbd><div class="d">全屏快照到剪贴板</div></div>
     <div class="krow reveal"><kbd>⇧⌘D</kbd><div class="d">选区快照到剪贴板</div></div>
-    <div class="krow reveal"><kbd>⇧⌘M</kbd><div class="d">添加马赛克（Pro）。拖动框选要打码的区域</div></div>
+    <div class="krow reveal"><kbd>⇧⌘M</kbd><div class="d">添加马赛克。拖动框选要打码的区域</div></div>
   </div>
 </section>
 
@@ -918,8 +929,8 @@
     </div>
     <div>
       <div class="fcols">
-        <div class="fcol"><h4>创意模式</h4><ul><li>截图与图片导入</li><li>透视模板</li><li>背景与排版</li></ul></div>
-        <div class="fcol"><h4>截图</h4><ul><li>画圈标注</li><li>滚动截图</li><li>提取文字</li><li>截图翻译</li><li>固定到屏幕</li></ul></div>
+        <div class="fcol"><h4>创意模式</h4><ul><li>截图与图片导入</li><li>设计模板</li><li>背景与排版</li><li>多种字体</li></ul></div>
+        <div class="fcol"><h4>截图</h4><ul><li>画圈标注</li><li>滚动截图</li><li>提取文字</li><li>截图翻译</li><li>固定到屏幕</li><li><span class="tip tip-wrap tip-l" tabindex="0" aria-describedby="footer-pixelation-tooltip">马赛克<svg viewBox="0 0 14 14" aria-hidden="true"><path fill="#000" fill-opacity=".4" d="M7 0.291667C10.7049 0.291667 13.7083 3.29509 13.7083 7C13.7083 10.7049 10.7049 13.7083 7 13.7083C3.29509 13.7083 0.291667 10.7049 0.291667 7C0.291667 3.29509 3.29509 0.291667 7 0.291667ZM7 1.45833C3.93942 1.45833 1.45833 3.93942 1.45833 7C1.45833 10.0606 3.93942 12.5417 7 12.5417C10.0606 12.5417 12.5417 10.0606 12.5417 7C12.5417 3.93942 10.0606 1.45833 7 1.45833ZM7 5.54167C7.32217 5.54167 7.58333 5.80283 7.58333 6.125V9.33333H8.16667C8.48883 9.33333 8.75 9.5945 8.75 9.91667C8.75 10.2388 8.48883 10.5 8.16667 10.5H5.83333C5.51117 10.5 5.25 10.2388 5.25 9.91667C5.25 9.5945 5.51117 9.33333 5.83333 9.33333H6.41667V6.70833H6.125C5.80283 6.70833 5.54167 6.44717 5.54167 6.125C5.54167 5.80283 5.80283 5.54167 6.125 5.54167H7ZM7 3.5C7.40271 3.5 7.72917 3.82646 7.72917 4.22917C7.72917 4.63187 7.40271 4.95833 7 4.95833C6.59729 4.95833 6.27083 4.63187 6.27083 4.22917C6.27083 3.82646 6.59729 3.5 7 3.5Z"/></svg><span class="bub" id="footer-pixelation-tooltip" role="tooltip">打码遮住隐私信息，可以和标注、录屏叠加使用；截图或结束录屏后自动清除</span></span></li></ul></div>
         <div class="fcol"><h4>录屏</h4><ul><li>整屏录制</li><li>选区录制</li><li>录制 GIF</li></ul></div>
         <div class="fcol"><h4>Agent 模式</h4><ul><li>识别屏幕</li><li><span class="tip" tabindex="0">复制 Prompt<svg viewBox="0 0 14 14" aria-hidden="true"><path fill="#000" fill-opacity=".4" d="M7 0.291667C10.7049 0.291667 13.7083 3.29509 13.7083 7C13.7083 10.7049 10.7049 13.7083 7 13.7083C3.29509 13.7083 0.291667 10.7049 0.291667 7C0.291667 3.29509 3.29509 0.291667 7 0.291667ZM7 1.45833C3.93942 1.45833 1.45833 3.93942 1.45833 7C1.45833 10.0606 3.93942 12.5417 7 12.5417C10.0606 12.5417 12.5417 10.0606 12.5417 7C12.5417 3.93942 10.0606 1.45833 7 1.45833ZM7 5.54167C7.32217 5.54167 7.58333 5.80283 7.58333 6.125V9.33333H8.16667C8.48883 9.33333 8.75 9.5945 8.75 9.91667C8.75 10.2388 8.48883 10.5 8.16667 10.5H5.83333C5.51117 10.5 5.25 10.2388 5.25 9.91667C5.25 9.5945 5.51117 9.33333 5.83333 9.33333H6.41667V6.70833H6.125C5.80283 6.70833 5.54167 6.44717 5.54167 6.125C5.54167 5.80283 5.80283 5.54167 6.125 5.54167H7ZM7 3.5C7.40271 3.5 7.72917 3.82646 7.72917 4.22917C7.72917 4.63187 7.40271 4.95833 7 4.95833C6.59729 4.95833 6.27083 4.63187 6.27083 4.22917C6.27083 3.82646 6.59729 3.5 7 3.5Z"/></svg><span class="bub" role="tooltip">Tips：按 ⇧⌘V 粘贴可附带截图哦</span></span></li></ul></div>
       </div>
@@ -928,8 +939,8 @@
   </div>
 </footer>
 
-<script src="site-language.js?v=creative-storyboard"></script>
-<script type="module" src="creative-demo/demo.js?v=creative-storyboard"></script>
+<script src="site-language.js?v=daily-trial"></script>
+<script type="module" src="creative-demo/demo.js?v=tide-soft-type-pace"></script>
 <script>
   const {text: localized, setText: localizeText}=SiteLanguage;
   const navEl=document.querySelector('.nav');
