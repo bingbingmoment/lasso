@@ -58,7 +58,7 @@
 :root[data-site-language="en"] .doc > #zh,
 :root[data-site-language="zh"] .doc > #en { display: none; }
 :root[data-site-language="en"] .hero h1 .hero-title-en { display: block; }
-:root[data-site-language="en"] .hero h1 .ai { left: 0; letter-spacing: inherit; }
+:root[data-site-language="en"] .hero h1 .creative-line { left: 0; letter-spacing: inherit; }
 :root[data-site-language="en"] .nav a.mini { width: auto; padding-inline: 12px; }
 :root[data-site-language="en"] .krow .d { letter-spacing: normal; }
 :root[data-site-language="en"] .fcol li { white-space: normal; }
