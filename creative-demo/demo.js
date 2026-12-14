@@ -69,8 +69,8 @@ function currentLocale() {
 
 function preloadChrome(locale) {
   if (!chromeAssets.has(locale)) {
-    const base = new URL(`chrome-${locale}.webp?v=tide-square`, import.meta.url).href;
-    const states = new URL(`chrome-states-${locale}.webp?v=tide-square`, import.meta.url).href;
+    const base = new URL(`chrome-${locale}.webp?v=tide-clean-controls`, import.meta.url).href;
+    const states = new URL(`chrome-states-${locale}.webp?v=tide-clean-controls`, import.meta.url).href;
     const typeface = new URL(`typeface-${locale}.webp?v=tide-soft-type`, import.meta.url).href;
     const ready = Promise.all([base, states, typeface].map(source => {
       const image = new Image();
