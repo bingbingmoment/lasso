@@ -1,7 +1,6 @@
 (() => {
   const translations = {
     "Lassomark · 画个圈，就标注。随手一排，就出彩。": "Lassomark · Circle to annotate. Arrange and share with flair.",
-    "Lassomark 是 macOS 上的画圈标注、截图和录屏工具。用创意模式，让截图和图片几秒变成精美的展示。": "Annotate, capture and record your screen on macOS. Turn screenshots and photos into polished layouts in seconds with Creative Mode.",
     "Lassomark,画圈标注,macOS 截图,录屏,录制 GIF,创意模式,透视模板,图片排版,Agent 模式": "Lassomark,screen annotation,macOS screenshots,screen recording,GIF capture,Creative Mode,perspective presets,image layouts,Agent Mode",
     "创意模式": "Creative Mode",
     "截图、录屏和 GIF，顺手又丝滑。再用创意模式把图片变成作品，直接分享": "Take screenshots, record your screen, and make GIFs with ease. Then turn your images into something worth sharing with Creative Mode.",
