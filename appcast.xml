@@ -3,6 +3,37 @@
     <channel>
         <title>Lassomark</title>
         <item>
+            <title>2.8.3</title>
+            <pubDate>Wed, 16 Dec 2026 12:23:23 +0800</pubDate>
+            <sparkle:version>28</sparkle:version>
+            <sparkle:shortVersionString>2.8.3</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[<style>
+  .rn { font-family: -apple-system, system-ui, "PingFang SC", sans-serif; font-size: 13px; line-height: 1.75; }
+  .rn p { margin: 0 0 4px; font-weight: 600; }
+  .rn ul { margin: 0; padding-left: 16px; }
+  .rn li { margin: 2px 0; }
+  @media (prefers-color-scheme: dark) { .rn { color: #e8e8e8; } }
+</style>
+<div class="rn">
+  <p>创意模式支持调整画布尺寸</p>
+  <ul>
+    <li>新增 8 种画布比例，可从顶部「画布」入口切换。</li>
+    <li>支持自定义画布宽高，可直接输入数值或拖动调节。</li>
+    <li>复制和下载均按画布宽高各 2× 输出。例如，1920 × 1200 的画布输出为 3840 × 2400 像素。</li>
+  </ul>
+</div>
+]]></description>
+            <enclosure url="https://lassomark.com/Lassomark-2.8.3.zip" length="56646533" type="application/octet-stream" sparkle:edSignature="yIkknMhkQzKPdNzLymdDQBRKspJAd/wCiJaKT4DEqS7IUT6pd4p2vtkOSy5ZT6F2lTMH2cHPo6ZQtIMGQBS9Bw=="/>
+            <sparkle:deltas>
+                <enclosure url="https://lassomark.com/Lassomark28-27.delta" sparkle:deltaFrom="27" length="712122" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="862416" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,en" sparkle:edSignature="lJUw8i6uvne361TdWbYrz2f+0jPiDyaaoEaDoMjv1FGt+crB/exSROIw97RdoE0vm04Uhizk9D+ez6SEb9mnDg=="/>
+                <enclosure url="https://lassomark.com/Lassomark28-26.delta" sparkle:deltaFrom="26" length="789386" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="862416" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,en" sparkle:edSignature="N1t/Jmel1EevMeB31840xVjROta2KEy/z2o//zd3IQSlx5QYWwMmr6CtPH1X/EJckVMUdWrh3x9wv6GMnBaHDg=="/>
+                <enclosure url="https://lassomark.com/Lassomark28-25.delta" sparkle:deltaFrom="25" length="18721430" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="862416" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,en" sparkle:edSignature="JF2CTZv36DLeEudIXWD+2ffJ+Fd25vl8U4dXb0o4X97ckNZrNxJdB9GfdGfjkA7q0jOalIKrlc9oak3vLC2TBg=="/>
+                <enclosure url="https://lassomark.com/Lassomark28-24.delta" sparkle:deltaFrom="24" length="18794466" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="862416" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,en" sparkle:edSignature="HOaVn8XUk6UmEK3obQShAsQWMEdayIYEV5STZRZNax7Ry9ZK1n8FS1fperlgwd3Ba71TfxRYFJLYILRxkK8tCA=="/>
+                <enclosure url="https://lassomark.com/Lassomark28-23.delta" sparkle:deltaFrom="23" length="18844666" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="862416" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,en" sparkle:edSignature="WMVu8VNvIndV7WdKZKjviD41QL9w88UOeiPQbQyMy/JVZDhcMiJmA8oFP95m+uX3rz5hvTQpkmlZXoxS944fAg=="/>
+            </sparkle:deltas>
+        </item>
+        <item>
             <title>2.8.2</title>
             <pubDate>Tue, 15 Dec 2026 15:42:59 +0800</pubDate>
             <sparkle:version>27</sparkle:version>
@@ -27,10 +58,6 @@
             <enclosure url="https://lassomark.com/Lassomark-2.8.2.zip" length="56561053" type="application/octet-stream" sparkle:edSignature="8P2cNMLyd3SRHql8ReEwJB1a4PBcHuPdstuF8jqOWoQalzhqGRwV3YiAuxA/APWOGM4dU0QvuE575+VZO3TgCw=="/>
             <sparkle:deltas>
                 <enclosure url="https://lassomark.com/Lassomark27-26.delta" sparkle:deltaFrom="26" length="604538" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="862416" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,en" sparkle:edSignature="2qc8Dq3t3C+xP+1l7E0x2ObS64fm2x9rtfBBrawMm+WhDKZKNOd8tCkDTQMGDx2iQR2bb0apRs1v+0gJTCtfAw=="/>
-
-
-
-
             </sparkle:deltas>
         </item>
         <item>
@@ -61,36 +88,6 @@
                 <enclosure url="https://lassomark.com/Lassomark26-23.delta" sparkle:deltaFrom="23" length="18658866" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="862416" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,en" sparkle:edSignature="jYmBMYfcALnHtUuRoV1JseQi1yJxpVas8Y71fdYIJMnsh2PRx+xOH5FKQcOb7alBkiVUAkWb/bqzaEAUfpaXCg=="/>
                 <enclosure url="https://lassomark.com/Lassomark26-22.delta" sparkle:deltaFrom="22" length="18866390" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="862416" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,en" sparkle:edSignature="aBBXBLnKqJEXYPmlMuWdtxrPcoGlr8+fwrd/jWb1kwq1yq35qGcEfHRVOwJ8sQmF27sj273s5PxaxPsna92iDg=="/>
                 <enclosure url="https://lassomark.com/Lassomark26-21.delta" sparkle:deltaFrom="21" length="18899870" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="862416" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,en" sparkle:edSignature="PkJB1rdQZZxkRYyt6V2/ncioczldhVWjD0xXJtZlgKbE/4PDkyVb1i7Xm6HJzMf5neVb8llivPeBxvP5+DvoDw=="/>
-            </sparkle:deltas>
-        </item>
-        <item>
-            <title>2.8.0</title>
-            <pubDate>Sun, 13 Dec 2026 18:58:02 +0800</pubDate>
-            <sparkle:version>25</sparkle:version>
-            <sparkle:shortVersionString>2.8.0</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
-            <description><![CDATA[<style>
-  .rn { font-family: -apple-system, system-ui, "PingFang SC", sans-serif; font-size: 13px; line-height: 1.75; }
-  .rn p { margin: 0 0 4px; font-weight: 600; }
-  .rn ul { margin: 0; padding-left: 16px; }
-  .rn li { margin: 2px 0; }
-  @media (prefers-color-scheme: dark) { .rn { color: #e8e8e8; } }
-</style>
-<div class="rn">
-  <p>创意模式新增模版</p>
-  <ul>
-    <li>创意模式增加模版，设计更简单</li>
-    <li>其他体验优化</li>
-  </ul>
-</div>
-]]></description>
-            <enclosure url="https://lassomark.com/Lassomark-2.8.0.zip" length="34922286" type="application/octet-stream" sparkle:edSignature="QVeU83S6vVn128erc7SEiGGrwkf2x5zH/P7XlKsBRf9WaEInQwFn+XR5IZm/NUook81NE7FMF18At/Z7LsuxDg=="/>
-            <sparkle:deltas>
-                <enclosure url="https://lassomark.com/Lassomark25-24.delta" sparkle:deltaFrom="24" length="631098" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="862416" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,en" sparkle:edSignature="mhsoc/Fj92OLmEMWEO6lBlJdzxBUKtGs5KbwCtpkKG1pRhrUD6StjlazVvoo6LkLXIXiUMDAKFKjqgmdw08nAA=="/>
-                <enclosure url="https://lassomark.com/Lassomark25-23.delta" sparkle:deltaFrom="23" length="703582" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="862416" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,en" sparkle:edSignature="meAm80p+x6IQ26bD+G/sT0oQ6+rzkSnhee6MApa7k2bH7rltB8TiuimXeFwpE7+rFtwzqb0HNz5zRgD/Vy2gDQ=="/>
-                <enclosure url="https://lassomark.com/Lassomark25-22.delta" sparkle:deltaFrom="22" length="936266" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="862416" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,en" sparkle:edSignature="Q7AkVL2+zacU4WvkvE/P7UQj/pMXtGsgpjiSif9iwEX6AofJi2hnmkDZIq7/ejT2B1ByhYrXiSYy4QkSAKXbBA=="/>
-                <enclosure url="https://lassomark.com/Lassomark25-21.delta" sparkle:deltaFrom="21" length="971390" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="862416" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,en" sparkle:edSignature="KvZka/xr3yvoJO9BDYyOXuTYjMkQTU+pYcp0nfw9rJ9yW9cqw6BnPyMPvFmopETrX+QFZEONWo5TRDI2sHPSBg=="/>
-                <enclosure url="https://lassomark.com/Lassomark25-20.delta" sparkle:deltaFrom="20" length="24282898" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="862416" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,en" sparkle:edSignature="BHLrc9nYKrgUtcaf2GHHY1tBSZRz7ND9z8aJfvMxGltmHtuq0nMgHR7e2eRHhalWHj8fdfu+mSNFXs/nF3WkDw=="/>
             </sparkle:deltas>
         </item>
     </channel>
