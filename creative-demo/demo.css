@@ -34,33 +34,59 @@
   background:#fff;box-shadow:0 1cqw 3cqw #14253265;text-align:left;color:#202020}
 .creative-shell,.creative-shell-part{position:absolute;background-repeat:no-repeat}
 .creative-shell{inset:0;background-size:100% 100%}
+.creative-shell-value{position:absolute;display:flex;align-items:center;justify-content:flex-end;
+  background:#fff;color:#000;font:500 .84cqw/1 -apple-system,BlinkMacSystemFont,sans-serif}
 .creative-canvas{position:absolute;isolation:isolate;overflow:hidden;container-type:inline-size;border-radius:1.14cqw;
   background:#7998c1 url(canvas.webp) center/100% 100%}
 .creative-card{position:absolute;left:var(--left,17.5%);top:var(--top,17.5%);width:var(--width,65%);aspect-ratio:8/5;overflow:hidden;border-radius:var(--radius,2.5cqw);
   transform:perspective(var(--camera,120cqw)) rotate(var(--roll,0deg)) rotateX(var(--pitch,0deg)) rotateY(var(--yaw,0deg));
   box-shadow:0 .8cqw 1.9cqw #10264226;container-type:inline-size}
 .creative-card[hidden]{display:none}
-.creative-card.cream{background:#f1efe2;color:#22352c}
-.creative-card.pine{background:#143d36;color:#def4e6}
-.creative-card.rose{background:#f6dcd0;color:#512c29}
-.creative-card.foliage{background:#e1e9d9;color:#254335}
-.creative-card.sand{background:#efe4d3;color:#593c27}
-.creative-card img{position:absolute;object-fit:cover;display:block}
-.creative-card.cream img{left:51.7%;top:7.2%;width:46%;height:85.3%}
-.creative-card.pine img{left:40.3%;top:22%;width:54.6%;height:52.3%}
-.creative-card:is(.rose,.foliage,.sand) img{left:4.6%;top:20%;width:90.8%;height:38.3%}
-.creative-card .imprint,.creative-card .card-title,.creative-card .card-detail,.creative-card .card-chip{position:absolute;left:4.5%;margin:0}
-.creative-card .imprint{top:8%;right:4.5%;padding-bottom:2.6cqw;border-bottom:1px solid currentColor;font-size:2.35cqw;letter-spacing:.12em;opacity:.8}
-.creative-card.cream .imprint{right:52%}
-.creative-card .card-title{top:30%;font:500 8.5cqw/1.04 Georgia,Songti SC,serif;letter-spacing:-.025em}
-.creative-card.pine .card-title{top:35.5%}
-.creative-card:is(.rose,.foliage,.sand) .card-title{top:65%}
-.creative-card .card-detail{top:71%;font-size:2.65cqw}
-.creative-card:is(.pine,.rose,.foliage,.sand) .card-detail{top:84%}
-.creative-card .card-chip{top:82%;border:1px solid currentColor;border-radius:2.8cqw;padding:.8cqw 1.6cqw;font-size:2.05cqw}
+/* Artworks inside the demo. The outer card is the only animated crop. */
+.creative-card img{display:block;width:100%;height:100%;object-fit:cover}
+.creative-card img,.bloom-site{position:absolute;inset:0}
+.bloom-site,.bloom-ticket,.bloom-flyer{font-family:"Helvetica Neue",Arial,sans-serif;line-height:1;white-space:nowrap}
+.bloom-site{background:#fff9ef;color:#241d19;text-align:center}
+.bloom-nav,.bloom-nav strong,.bloom-when,.bloom-footer,.bloom-flyer div,.bloom-flyer small,.bloom-pass div{
+  display:flex;align-items:center;justify-content:space-between}
+.bloom-nav{margin:0 4%;height:15%;font-size:1.75cqw;font-weight:500;gap:3.2cqw}
+.bloom-nav strong{margin-right:auto}
+.bloom-nav sup{align-self:flex-start;font-size:1.5cqw;letter-spacing:-.02em;margin-left:.25cqw}
+.bloom-symbol{display:block;width:4.4cqw;aspect-ratio:1;background:url(bloom-symbol.svg) center/contain no-repeat}
+.bloom-nav b{margin-left:auto;padding:1.22cqw 2cqw;background:#241d19;color:#fff9ef;border-radius:3cqw;font-weight:500}
+.bloom-name{margin-top:1cqw;font:400 11.6cqw/.97 "Times New Roman",serif;letter-spacing:-.059em}
+.bloom-name em{font-weight:400;letter-spacing:-.066em}
+.bloom-when{justify-content:center;gap:1.25cqw;font-size:1.72cqw;font-weight:500;margin-top:1.9cqw}
+.bloom-when i{width:.64cqw;aspect-ratio:1;background:#f35024;border-radius:50%}
+.bloom-banner{position:absolute;inset:46% 4% 10%;overflow:hidden;border-radius:2.2cqw}
+.bloom-banner::after{content:"";position:absolute;inset:6% 2.2%;
+  background:radial-gradient(circle,#fffced 0 .42cqw,transparent .52cqw) center/4% 14.2857%}
+.bloom-footer{position:absolute;inset:auto 4% 0;height:10%;font:500 1.6cqw/1 "Helvetica Neue",Arial,sans-serif}
+.bloom-footer span:last-child{font-size:2.3cqw}
+.creative-card.bloom-poster{aspect-ratio:2/3}
+.creative-card.bloom-record{aspect-ratio:1}
+.creative-card.bloom-flyer{aspect-ratio:3/2;color:#fffef2;background:#2d93c4}
+.bloom-flyer img{inset:11% 15% 22%;width:70%;height:67%}
+.bloom-flyer strong,.bloom-flyer div{position:absolute;font:600 10.4cqw/1 "Bradley Hand","Marker Felt",cursive}
+.bloom-flyer strong{top:4%;left:50%;transform:translateX(-50%) rotate(-6deg);letter-spacing:-.06em}
+.bloom-flyer div{inset:40% 5% auto;font-size:4.4cqw;line-height:1.22;transform:rotate(-4deg)}
+.bloom-flyer small{position:absolute;inset:auto 5% 8%;font:2.65cqw/1 monospace}
+.creative-card.bloom-ticket{aspect-ratio:9/4;color:#1e1613;background:#ff542c}
+.bloom-pass{position:absolute;inset:10% 28% 10% 5%;display:flex;flex-direction:column;justify-content:space-between}
+.bloom-pass div,.bloom-stub{font:700 2.66cqw/1 monospace}
+.bloom-pass b{font:italic 12.7cqw/1 "Times New Roman",serif;letter-spacing:-.062em}
+.bloom-stub{position:absolute;inset:0 0 0 77%;background:#fff9df;border-left:.55cqw dashed;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2cqw}
+.bloom-stub .bloom-symbol{width:15cqw;margin:0}
+.bloom-stub span{width:76%;height:22%;background:repeating-linear-gradient(90deg,currentColor 0 .45cqw,transparent .45cqw 1cqw,
+  currentColor 1cqw 1.8cqw,transparent 1.8cqw 2.6cqw,currentColor 2.6cqw 2.9cqw,transparent 2.9cqw 3.4cqw)}
 .creative-lettering{position:absolute;z-index:6;color:#fff;font-weight:500;white-space:nowrap;line-height:1.15;
   font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
 .creative-caption,.creative-caption-detail{position:absolute;left:0;margin:0}
+/* Align with the body of the leading glyph, allowing for the sweeping tail of 夏. */
+.creative-caption-detail .creative-lettering-default{left:.18cqw}
+.creative-caption-detail .creative-lettering-handwritten{left:.24cqw}
+.creative-shell[data-locale="zh"] + .creative-canvas .creative-caption-detail .creative-lettering-handwritten{left:.62cqw}
 .creative-lettering[data-ready] .creative-lettering-copy{opacity:0}
 .creative-caption :is(.creative-lettering-copy,.creative-lettering-default){clip-path:inset(0 var(--untyped,0%) 0 0)}
 .creative-lettering-default,.creative-lettering-handwritten{position:absolute;left:0;top:0;background:#fff;

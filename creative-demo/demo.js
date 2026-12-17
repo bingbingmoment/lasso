@@ -1,5 +1,5 @@
-import {nativeGeometry} from './native-geometry.js?v=tide-square';
-import {typefaceDemo} from './typeface-demo.js?v=tide-soft-type';
+import {nativeGeometry} from './native-geometry.js?v=bloom-finale';
+import {typefaceDemo} from './typeface-demo.js?v=summer-echoes-2';
 
 const stage = document.querySelector('.creative-preview');
 const control = stage.querySelector('.creative-playback');
@@ -7,6 +7,10 @@ const demo = stage.querySelector('.creative-demo');
 const intro = demo.querySelector('.creative-intro');
 const editor = demo.querySelector('.creative-window');
 const shell = demo.querySelector('.creative-shell');
+const cornerValue = document.createElement('span');
+const spacingValue = document.createElement('span');
+cornerValue.className = spacingValue.className = 'creative-shell-value';
+spacingValue.textContent = '0';
 const canvas = demo.querySelector('.creative-canvas');
 const cards = [...canvas.querySelectorAll('.creative-card')];
 const lettering = canvas.querySelector('.creative-lettering');
@@ -17,7 +21,14 @@ const textFocus = editor.querySelector('.creative-text-focus');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const {window: [windowWidth, windowHeight], canvas: [, , canvasWidth, canvasHeight], layouts} = nativeGeometry;
 
-// Each keyframe uses a captured native layout and its matching inspector state.
+// The screenshot and the imported artwork must match throughout the crossfade.
+intro.querySelector('.intro-artwork').append(cards[0].firstElementChild.cloneNode(true));
+const cameraScales = cards.map(card => {
+  const [w, h = 1] = getComputedStyle(card).aspectRatio.split('/').map(Number);
+  return Math.max(1, h / w) * 1.8;
+});
+
+// Each keyframe uses the corresponding native inspector state.
 const startingAt = [0, 1760, 2190, 2640, 3020, 3460, 3950, 4490, 5030, 5620, 6160, 6680, 7260, 8050];
 const sweepStart = 8340;
 const sweepEnd = 8760;
@@ -25,6 +36,8 @@ const textButtonFrame = [1126, 1299, 52, 48];
 const duration = 10340;
 const restartAt = 9930;
 const transitionDuration = 270;
+const radiusDuration = 460;
+const radiusUnits = 1440 / 100; // Inspector points per percent of canvas width.
 const selection = {left: 21.5, top: 11, width: 57, height: 57 * 10 / 9};
 const toolbar = {width: 56, top: selection.top + selection.height + 2.6, aspectRatio: 530 / 40, creative: 367 / 530};
 const buttonX = 50 + (toolbar.creative - 0.5) * toolbar.width;
@@ -61,6 +74,13 @@ function renderChrome(layout) {
       `background-position:${sheetX / (sheetWidth - width) * 100}% ${sheetY / (sheetHeight - height) * 100}%;`;
     return part;
   }));
+  if (layout >= 9) {
+    // Cover just the baked-in numbers in the localized inspector snapshots.
+    const [x, y] = frame.adjustments[10];
+    cornerValue.style.cssText = frameStyle([x + 2, y + 3, 39, 31]);
+    spacingValue.style.cssText = frameStyle([x, y + 187, 47, 31]);
+    shell.append(cornerValue, spacingValue);
+  }
 }
 
 function currentLocale() {
@@ -69,9 +89,9 @@ function currentLocale() {
 
 function preloadChrome(locale) {
   if (!chromeAssets.has(locale)) {
-    const base = new URL(`chrome-${locale}.webp?v=tide-clean-controls`, import.meta.url).href;
-    const states = new URL(`chrome-states-${locale}.webp?v=tide-clean-controls`, import.meta.url).href;
-    const typeface = new URL(`typeface-${locale}.webp?v=tide-soft-type`, import.meta.url).href;
+    const base = new URL(`chrome-${locale}.webp?v=canvas-header`, import.meta.url).href;
+    const states = new URL(`chrome-states-${locale}.webp?v=canvas-header`, import.meta.url).href;
+    const typeface = new URL(`typeface-${locale}.webp?v=summer-echoes-2`, import.meta.url).href;
     const ready = Promise.all([base, states, typeface].map(source => {
       const image = new Image();
       image.src = source;
@@ -212,13 +232,22 @@ function renderFinishing(shot) {
   if (finished) captionDetail.style.opacity = ease(progressBetween(elapsed, 8050, 8310));
 }
 
+function scrubRadius(progress) {
+  const start = layouts[9][0][6];
+  const end = layouts[10][0][6];
+  const peak = 72 / radiusUnits;
+  return progress < .4
+    ? start + (peak - start) * ease(progress / .4)
+    : peak + (end - peak) * ease((progress - .4) / .6);
+}
+
 function render() {
   renderOpening();
   const shot = startingAt.findLastIndex(start => elapsed >= start);
   const start = startingAt[shot];
   const before = layouts[Math.max(0, shot - 1)];
   const after = layouts[shot];
-  const progress = Math.min(1, (elapsed - start) / transitionDuration);
+  const progress = Math.min(1, (elapsed - start) / (shot === 10 ? radiusDuration : transitionDuration));
   const blend = ease(progress);
 
   if (displayedShot !== shot) {
@@ -226,11 +255,13 @@ function render() {
     renderChrome(shot);
     displayedShot = shot;
     renderFinishing(shot);
-  } else if (shot >= 10 && elapsed <= sweepEnd + 100) {
+  } else if (shot >= 10) {
     renderFinishing(shot);
   }
   if (progress === 1 && settledShot === shot) return;
   settledShot = progress === 1 ? shot : -1;
+  const radius = shot === 10 ? scrubRadius(progress) : after[0][6];
+  if (shot >= 9) cornerValue.textContent = Math.round(radius * radiusUnits);
 
   cards.forEach((card, index) => {
     const origin = before[index];
@@ -239,10 +270,10 @@ function render() {
     if (card.hidden) return;
     const entrance = [...offstage];
     entrance[1] += index * 7;
-    const [x, y, width, roll, pitch, yaw, radius] = (origin ?? entrance).slice(0, 7).map((value, axis) =>
+    const [x, y, width, roll, pitch, yaw] = (origin ?? entrance).slice(0, 6).map((value, axis) =>
       value + ((destination ?? entrance)[axis] - value) * blend);
     card.style.cssText = `--left:${x}%;--top:${y}%;--width:${width}%;--roll:${roll}deg;` +
-      `--pitch:${pitch}deg;--yaw:${yaw}deg;--radius:${radius}cqw;--camera:${width * 1.8}cqw;` +
+      `--pitch:${pitch}deg;--yaw:${yaw}deg;--radius:${radius}cqw;--camera:${width * cameraScales[index]}cqw;` +
       `opacity:${!origin ? blend : !destination ? 1 - blend : 1};z-index:${(destination ?? origin)[7]};`;
   });
 }
