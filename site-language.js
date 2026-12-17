@@ -90,7 +90,7 @@
     "添加马赛克。拖动框选要打码的区域": "Pixelate. Drag to select the area to hide.",
     "现在，开始使用": "Get started with",
     "饼饼": "Bingbing",
-    "一个对学习充满热情的设计师。": "A designer who loves to learn.",
+    "当你拥有一项爱好，你就永远不会感到孤独。": "With a hobby, you’ll never feel lonely.",
     "小红书 @饼饼時光": "RedNote @饼饼時光",
     "发邮件给饼饼": "Email Bingbing",
     "截图": "Screenshots",
